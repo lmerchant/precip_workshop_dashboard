@@ -1,6 +1,6 @@
 # Handoff — Precipitation Workshop Dashboard
 
-_Last updated: 2026-11-21 (session 13)_
+_Last updated: 2026-11-21 (end of session 13)_
 
 ## What exists
 
@@ -101,22 +101,26 @@ was considered and set aside. Revisit when the dataset detail page is built.
 
 ## Current state (after session 13)
 
-- 4 datasets render as cards (the workshop "kernel" subset from
-  `my_docs/about_data/datasets_json/datasets-subset-workshop_kernel.json`
-  plus IMERG Late Run; the full 47-dataset list was backed up by the user).
-  Their dashboard values now come from the `dashboard` blocks of
-  `my_docs/about_data/dataset_metadata/json/*.json` (keep the two in sync;
-  `scripts/import_dataset_overviews.py` lists differences). Each panel
-  opens with "Dataset overview" then "Dataset web research", sorted by data-source tag, coverage tag,
-  then name (re-sort with `python3 .work/sort_datasets.py` after any
-  rename or new dataset); click a card to open the detail panel: "Dataset"
-  (full name + "Dataset web research", NA until the dataset has an `about_url`),
-  update status, metadata grid (incl. Curator, DOI), a
-  "Data archive(s)" table (Archive / About), Notes, then a "Data
-  access endpoints" table (name + link). `doi` is blank for
-  now; 4 new datasets (TerraClimate, WorldClim, CMAP, CoCoRaHS) have
-  blanks the user will fill in. Blank fields show "NA" in the panel
-  (label set in `app.js`; the JSON keeps them as empty strings).
+- 4 datasets render as cards: the workshop "kernel" subset (GHCN-D, GPCP
+  Daily v3.3, PERSIANN-CDR, from
+  `my_docs/about_data/datasets_json/datasets-subset-workshop_kernel.json`)
+  plus IMERG Late Run V07. The user backed up the full 47-dataset list;
+  other subsets are in `my_docs/about_data/datasets_json/`.
+- Cards are sorted by data-source tag, coverage tag, then name (re-sort
+  with `python3 .work/sort_datasets.py` after any rename or new dataset).
+- Dashboard values come from the `dashboard` blocks of the user's
+  metadata JSON (`my_docs/about_data/dataset_metadata/json/*.json`); keep
+  them in step with `app/data/datasets.json` by hand.
+  `scripts/import_dataset_overviews.py` lists any differences.
+- Detail panel, top to bottom: "Dataset" (full name, then "Dataset
+  overview" and "Dataset web research" links, each NA until the dataset
+  has an `overview_url` / `about_url`), update status, metadata grid
+  (period, coverage, resolution, frequency, CDR status, Curator, DOI), a
+  "Data archive(s)" table (Archive / About), Notes, then a "Data access
+  endpoints" table (name + link). No email field (removed in session 13).
+  Blank fields show "NA" (label set in `app.js`; the JSON keeps "").
+- Dataset overview pages (`overview.html?id=<id>`, session 13) for all 4
+  datasets; see `notes/dataset-overview-pages-howto.md`.
 - Filters are derived from the data text (no category field exists):
   data source (Gauge-based / Satellite / Reanalysis / Merged) and coverage
   (CONUS / North America / Global land / Quasi-global / Global).
@@ -132,13 +136,13 @@ was considered and set aside. Revisit when the dataset detail page is built.
   (`?q=&category=a,b&coverage=&open=<dataset id>,<dataset id>`; since
   session 5 `open` and the `#dataset-<id>` jump use dataset ids, not card
   numbers),
-  which is the hook for restoring the dashboard after the future dataset page.
+  which every other page uses to restore the dashboard on "Back to dashboard".
 
 - Archive pages (session 3): in each dataset panel's "Data archive(s)"
   table, the Archive column links each name to the archive's website
   (`archive_links.json`; only NOAA NCEI filled in, blanks show as `#`
   links) and the About column has "About archive" when the archive has a
-  page (NOAA NCEI; 10 datasets), else NA. That link carries the search,
+  page (NOAA NCEI: GHCN-D, GPCP, PERSIANN-CDR), else NA. That link carries the search,
   filters and only that card as `open`. The NCEI page (`archive.html?id=noaa-ncei`) shows, under the
   report title: the R* query box, "**Question:**" and a "Searched on" list,
   then the threat-assessment report; at the bottom a "Datasets in this
@@ -158,9 +162,10 @@ was considered and set aside. Revisit when the dataset detail page is built.
   "Searched on", then the report. No dataset list (no dataset field names
   an instrument). The NASA report's "earlier NOAA run" link opens the
   NOAA Satellites page.
-- Session 8's code is merged to `main` and pushed by the user (2026-11-19):
-  `main`, `origin/main` and `origin/develop` at `43f901f`. The handoff
-  commit after it is on `develop` only. Not checked on the live site.
+- Git: session 13's commits `f6433ea` (IMERG page removed, 3-dataset
+  subset) and `5cba804` (overview pages, IMERG Late Run, metadata
+  updates) are on `develop` only; the user merges to `main` and pushes.
+  Check `git log --oneline main..develop` to see what isn't published.
 
 ## Open questions for the user
 
@@ -175,6 +180,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
   and push (`git switch main && git merge --ff-only develop && git push
   origin main develop && git switch develop`). The user has done the merge and
   push themselves so far; ask before pushing.
+- `trash` fails in the sandbox (it can't reach the Trash). Move files
+  to `.work/removed/` (git-ignored) instead and tell the user.
 - In session 2, `git merge` and `git rm` from Claude's Bash were denied.
   Give the user the command instead, and use `mv`/`trash` plus `git add -A`
   to untrack files. The user also commits on `main` directly at times (e.g.
@@ -400,68 +407,44 @@ was considered and set aside. Revisit when the dataset detail page is built.
 
 ## Next steps
 
-0000000. Dataset metadata JSON (`my_docs/about_data/dataset_metadata/json/`,
-   README there) is reviewed and its `dashboard` blocks are in
-   `datasets.json`, and the overview pages are built. Left: the user
-   checks the overview pages and the open items in each file's
-   `review_notes`; fill the NASA GES DISC and NASA PPS links in
-   `archive_links.json`. Possible next step: a link from the web research
-   pages back to the overview. `my_docs/` is
-   not in git, so these files exist only on the user's machine.
-
-000000. Session 10 (USCRN) is committed on `develop`; the user merges and
-   pushes. Optionally confirm USCRN's data source ("Gauge-based", inferred)
-   and fill its blank `formal_cdr` if known. To add another
-   dataset: append an object to `datasets.json` with a unique `id`, run
-   `python3 .work/sort_datasets.py`, and add any new archive name to
+1. **Publish session 13:** the user merges `develop` into `main` and
+   pushes (command under "Working preferences"), then checks the overview
+   pages on the live site.
+2. **The user checks the overview pages and metadata.** Open items in
+   each master file's `review_notes`:
+   - IMERG Late Run: no units given.
+   - PERSIANN-CDR: bias adjustment said to use GPCP v2.2 (may be out of
+     date; check the User Guide); two NCEI download links
+     (`data.ncei.noaa.gov/cdr/persiann/files/` in the panel and
+     `www.ncei.noaa.gov/data/precipitation-persiann/access/`): check which
+     works.
+   After editing a master file: `python3 scripts/import_dataset_overviews.py`.
+3. Fill the NASA GES DISC and NASA PPS links (and the other blanks) in
+   `app/data/archive_links.json`.
+4. Possible: link from the web research pages back to the overview page;
+   decide whether the panel should show more of the new metadata.
+5. When more datasets come back from the full list, each needs a master
+   metadata JSON file to get an overview page (see the howto). To add a
+   dataset: append its object to `datasets.json` with a unique `id`
+   (lowercase letters, digits, hyphens), run `python3
+   .work/sort_datasets.py`, and add any new archive name to
    `archive_links.json`.
-
-00000. Session 9 is committed on `develop`; the user merges and pushes.
-   Optionally check the dataset pages, their search and the "Dataset web
-   research" panel links on the live site. When more dataset research arrives, follow
-   `notes/dataset-about-pages-howto.md`. Ask whether the remaining
-   in-sentence WebFetch/subagent mentions should be reworded.
-
-0000. Session 8 is published (`43f901f`). Next: the user fills in URLs in
-   `app/data/archive_links.json` (add any new archive name there when
-   adding a dataset); add `about_url` to each dataset in `datasets.json`
-   when the user's dataset pages (another project) exist — the panel then
-   shows an "Dataset web research" link. Optionally check the panels on the live
-   site.
-
-000. Session 7 is published: the user merged and pushed through `f369813`
-   (2026-11-18). Optionally check the new names, GHCN-D and "NA" on the
-   live site.
-00. Session 6 is published (`16943a7`). Optionally check the R* metadata
-   row and instrument pages on the live site; the handoff commits reach
-   `main` with the next merge.
-01. Done in session 9: tool notes removed from archive/instrument pages.
-02. If instruments should list datasets, add an `instruments` field to
-   `datasets.json` (which datasets use NOAA/NASA satellites or NOAA
-   gauges) and show the list on the instrument pages.
-
-0a. Session 5 leftovers: the user fills the blanks in the 4 new datasets
-   (TerraClimate, WorldClim, CMAP, CoCoRaHS). Until
-   `precipitation_basis` is filled they all show as "Gauge-based" (the
-   category rule's fallback).
-
-0b. **Reminder for the user:** double-check the nClimGrid-Daily curator
-   "Kate Willett (NCEI)" with a colleague (Claude thought Kate Willett is at
-   the UK Met Office, not NCEI). Left as is for now.
-
-0. Ask whether the user wants a light-blue margin around the navy
-   dashboard panel so the #D5E3EF page color shows on laptop-width windows.
-
-1. Get answers to the open questions above and adjust filters / card content.
-2. When the user has more metadata, add it as JSON fields and show it in the
-   panel (or the future dataset page).
-3. Set up Playwright (Firefox/WebKit) to check pages and accessibility.
-4. Plan the per-dataset detail page (tab view) and the "back to dashboard"
-   path that restores state from the URL.
-5. Archive pages: add more pages/archives as the research comes in
-   (import script + `archives.json`); decide which other
-   `research-record.json` fields to use (e.g. a ratings summary in the
-   dropdown).
-6. Consider showing endpoint `role` (e.g. a "Mirror" label).
-   Every dataset needs a unique `id` (lowercase letters, digits, hyphens):
-   the URLs and card element ids use it.
+6. More dataset web research: follow `notes/dataset-about-pages-howto.md`.
+   Ask whether the remaining in-sentence WebFetch/subagent mentions should
+   be reworded.
+7. Older open items (from the full 47-dataset list, not shown now):
+   USCRN's inferred "Gauge-based" and blank `formal_cdr`; blanks in
+   TerraClimate, WorldClim, CMAP, CoCoRaHS; **reminder for the user:**
+   double-check the nClimGrid-Daily curator "Kate Willett (NCEI)" (Claude
+   thought Kate Willett is at the UK Met Office).
+8. If instruments should list datasets, add an `instruments` field to
+   `datasets.json` and show the list on the instrument pages.
+9. Ask whether the user wants a light-blue margin around the navy panel
+   so the #D5E3EF page color shows on laptop-width windows.
+10. Get answers to the open questions above and adjust filters / card
+    content.
+11. Set up Playwright (Firefox/WebKit) to check pages and accessibility.
+12. Archive pages: add more as research comes in (import script +
+    `archives.json`); decide which other `research-record.json` fields to
+    use.
+13. Consider showing endpoint `role` (e.g. a "Mirror" label) in the panel.
