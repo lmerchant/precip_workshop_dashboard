@@ -1,6 +1,6 @@
 # Handoff — Precipitation Workshop Dashboard
 
-_Last updated: 2026-11-30 (end of session 15)_
+_Last updated: 2026-12-01 (session 16)_
 
 ## Start here (next session)
 
@@ -18,12 +18,29 @@ _Last updated: 2026-11-30 (end of session 15)_
   `notes/inventory-datasets-questions.md`**, under each question at
   `<reply>`. Read it first. A question with only `<reply>` is unanswered, so
   change nothing for it. Never overwrite the user's replies.
-- Session 15's work is committed on `develop` only; it isn't merged or pushed.
-  Check with `git log --oneline origin/main..develop`. The user merges and
-  pushes, and hasn't said whether to publish before the questions are
-  answered. They also haven't said whether they've looked at the new cards.
-- The user merged and pushed session 14: `main` and `origin/main` were at
-  `b8a8204`. The live site wasn't checked from here.
+- The user pushed session 15 (`7571549`, with the 21 datasets) to `main`
+  on 2026-11-30. They haven't said whether they've looked at the new cards.
+- Session 16 (blue colors, temporary checkbox version) is committed but
+  not pushed. Check with `git log --oneline origin/main..develop` and
+  `git branch -r` (is `origin/dataset-choices` there?).
+- **TEMPORARY checkbox version:** a colleague checks datasets, downloads
+  `dataset_choices.csv` (`dataset_id`, `dataset_name`) and emails it to
+  the user. Remove it only when the user says so.
+  - The code is only on the `dataset-choices` branch (`586fcdb`:
+    `app/choices.js`, `app/choices.css`, marked lines in `index.html` and
+    `app.js`). **Never merge that branch into `develop` or `main`.**
+  - `pages.yml` (commit `c80d701` on `develop`) publishes it at
+    https://lmerchant.github.io/precip_workshop_dashboard/choices/ next to
+    the normal site. Push `dataset-choices` before `main`.
+  - To update it: merge `develop` into `dataset-choices`, push, then run
+    the workflow on `main` from the Actions tab (a push to
+    `dataset-choices` alone doesn't deploy).
+  - To remove it: on `develop`, `git revert c80d701`; merge to `main`,
+    push and wait for the deploy. Only then delete `dataset-choices`
+    locally and on GitHub (deleting it first makes deploys fail).
+  - The CSV starts with a UTF-8 byte order mark for Excel; read it in
+    Python with `encoding="utf-8-sig"`. A real download wasn't tested
+    (the CSV contents were).
 
 ## What exists
 
@@ -196,7 +213,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
   "Searched on", then the report. No dataset list (no dataset field names
   an instrument). The NASA report's "earlier NOAA run" link opens the
   NOAA Satellites page.
-- Git: everything through `b8a8204` is on `main` and pushed
+- Git: everything through `7571549` is on `main` and pushed
   (2026-11-30). Check `git log --oneline origin/main..develop` to see
   what isn't published.
 
@@ -235,6 +252,15 @@ was considered and set aside. Revisit when the dataset detail page is built.
   only, npm runs in the user's Terminal (see global CLAUDE.md).
 
 ## Session log
+
+- Session 16 (2026-12-01): new blue colors from the user, with text colors
+  adjusted for WCAG AA (`ecee9e2`; details in the design notes). Added the
+  temporary checkbox version (see "Start here"). The user chose a separate
+  branch and link so other visitors don't see the checkboxes. Checked in
+  the browser: clicks, keyboard, choices kept across pages, CSV contents
+  with filtered-out datasets, Clear choices, 320px width. Also checked a
+  local copy of the combined site: no checkboxes at `/`, 69 at
+  `/choices/`, and archive and back links stay in `/choices/`.
 
 - Session 15 (2026-11-30): compared the 3 inventory CSVs (62
   rows) with the dashboard: 40 already there, 21 added, and 1 skipped (the
@@ -522,8 +548,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
    is blank in the backup, so the old question about it is closed.)
 8. If instruments should list datasets, add an `instruments` field to
    `datasets.json` and show the list on the instrument pages.
-9. Ask whether the user wants a light-blue margin around the navy panel
-   so the #D5E3EF page color shows on laptop-width windows.
+9. Ask whether the user wants a light-blue margin around the blue panel
+   so the #F2F9FD page color shows on laptop-width windows.
 10. Get answers to the open questions above and adjust filters / card
     content.
 11. Set up Playwright (Firefox/WebKit) to check pages and accessibility.
