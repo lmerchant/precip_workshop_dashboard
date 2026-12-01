@@ -1,8 +1,8 @@
 # Dataset overview pages
 
 `app/overview.html?id=<dataset id>` shows one dataset's metadata (built
-2026-11-21). Each dashboard panel links to it as "Dataset overview", just
-above "Dataset web research" (NA when the dataset has no `overview_url`).
+2026-11-21). Each dashboard panel links to it as "Dataset overview"
+(NA when the dataset has no `overview_url`, or it is "NA").
 
 ## Where the data comes from
 
@@ -15,7 +15,7 @@ above "Dataset web research" (NA when the dataset has no `overview_url`).
   `app/content/datasets/<id>/overview.json`, without the working-only keys
   `source`, `dashboard` and `review_notes`, and sets `overview_url` on
   that dataset. It then lists any field where a file's `dashboard` block
-  differs from `datasets.json` (`about_url` / `overview_url` are not
+  differs from `datasets.json` (`overview_url` is not
   compared), so the two can be kept in step by hand.
 
 ## Adding or changing a dataset's overview
@@ -43,5 +43,5 @@ above "Dataset web research" (NA when the dataset has no `overview_url`).
 - Access endpoints are split into "Get the data" (primary / alternative)
   and "Documentation" (role `documentation`); outside links open in a new
   tab and say so to screen readers.
-- Back to dashboard and the web research link keep the search, filters
-  and open cards, like the other pages.
+- Back to dashboard keeps the search, filters and open cards, like the
+  other pages. (Its web research link was removed 2026-11-30.)

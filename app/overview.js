@@ -347,9 +347,6 @@ function render(meta, row) {
     ["references", "References", referencesSection(meta.references)],
   ].filter(([, , html]) => html.replace(/<[^>]*>/g, "").trim());
 
-  const research = hasValue(row.about_url)
-    ? `<p class="summary-link"><a href="${e(`${row.about_url}${backQuery ? `&${backQuery}` : ""}`)}">${e(names.short)} web research</a></p>`
-    : "";
   const toc = `
     <nav class="overview-toc" aria-label="On this page">
       <h2 class="overview-toc-heading">On this page</h2>
@@ -358,7 +355,6 @@ function render(meta, row) {
 
   $("pageContent").innerHTML = `
     <div class="prose dataset-prose overview-prose">
-      ${research}
       ${toc}
       ${sections.map(([id, title, html]) => `
       <section class="overview-section" aria-labelledby="${id}">

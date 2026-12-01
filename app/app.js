@@ -34,9 +34,6 @@ const COL = {
   curator: "curator",
   doi: "doi",
   notes: "notes",
-  // Address of the dataset's "Dataset web research" page (optional; set by
-  // scripts/import_dataset_pages.py). Without it the panel shows NA.
-  about: "about_url",
   // Address of the dataset's overview page (optional; set by
   // scripts/import_dataset_overviews.py). Without it the panel shows NA.
   overview: "overview_url",
@@ -178,8 +175,8 @@ function archiveHref(id, datasetId) {
   return `archive.html?id=${encodeURIComponent(id)}${back ? `&${back}` : ""}`;
 }
 
-// Link to a dataset's about page (its about_url or overview_url). A page
-// on this site (dataset.html, overview.html) gets
+// Link to a dataset's overview page (its overview_url). A page on this
+// site (overview.html) gets
 // the search and filters, with only this card as the open card, so its
 // "Back to dashboard" returns here; other addresses are used as they are.
 function aboutHref(url, datasetId) {
@@ -251,10 +248,6 @@ function cardHtml(ds) {
             ? `<a class="dataset-about-link" data-about="${e(r[COL.overview])}" data-dataset="${e(ds.id)}"
                  href="${e(aboutHref(r[COL.overview], ds.id))}">Dataset overview</a>`
             : "<strong>Dataset overview:</strong> NA"}</p>
-          <p class="details-description">${hasValue(r[COL.about])
-            ? `<a class="dataset-about-link" data-about="${e(r[COL.about])}" data-dataset="${e(ds.id)}"
-                 href="${e(aboutHref(r[COL.about], ds.id))}">Dataset web research</a>`
-            : "<strong>Dataset web research:</strong> NA"}</p>
 
           <h5 class="details-heading details-subheading">Update status</h5>
           <p class="details-description">${e(r[COL.update] || "NA")}</p>

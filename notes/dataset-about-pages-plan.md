@@ -1,5 +1,8 @@
 # Dataset about pages: agreed format (2026-11-20)
 
+**These pages were removed 2026-11-30** (user's request); kept only as
+history.
+
 Source spec (user's): `my_docs/about_data/rstar_query_results/dataset_answers/about_dataset_queries/about_pages_format.md`.
 Research folders: `.../about_dataset_queries/<folder>/<date>_<topic>-pt<N>/`, each with
 `query_questions.txt` (`<Question>` and `<Searched on>`) and an `answer_*.md`

@@ -14,12 +14,6 @@ _Last updated: 2026-11-30 (session 14)_
   - `archive.html`, `archive.js` — the archive page
     (`archive.html?id=noaa-ncei`), also used for instrument pages
     (`?id=noaa-satellites`); see "Archive pages" in the design notes
-  - `dataset.html`, `dataset.js`, `dataset-search.js` — dataset web
-    research pages and their per-dataset search (session 9):
-    `dataset.html?id=<dataset id>` is the summary, `&part=<N>` one part;
-    parts listed in `data/dataset_pages.json`, text in
-    `content/datasets/<id>/pt<N>.md` + `.json`. How to build and add more:
-    `notes/dataset-about-pages-howto.md`
   - `overview.html`, `overview.js` — dataset overview pages
     (`overview.html?id=<dataset id>`, session 13), from
     `content/datasets/<id>/overview.json`; built and updated with
@@ -64,10 +58,8 @@ _Last updated: 2026-11-30 (session 14)_
   fields and R* query; `--replace` rewrites text (e.g. a link to another
   run → its dashboard page). Then list the page in
   `app/data/archives.json`. Run from the project folder.
-- `scripts/import_dataset_pages.py` — rebuilds every dataset web research
-  page listed in `app/data/dataset_pages.json` and sets `about_url`; see
-  `notes/dataset-about-pages-howto.md`. `scripts/research_text.py` strips
-  tool notes ("(read via WebFetch)" etc.) for both import scripts.
+- `scripts/research_text.py` — strips tool notes ("(read via WebFetch)"
+  etc.) for `import_archive_page.py`.
 - Research results (user's, from another project):
   `my_docs/about_data/rstar_query_results/archive_answers/<query>/<date_topic>/`
   with `answer_*.md`, `research-record.json`, `rstar_query.md`, and
@@ -103,8 +95,14 @@ was considered and set aside. Revisit when the dataset detail page is built.
 
 - 48 datasets render as cards: GHCN-D, GPCP Daily v3.3, IMERG Late Run
   V07 and PERSIANN-CDR (newer, reviewed entries) plus 44 from the full
-  backup. The 44 have `about_url` and `overview_url` set to "NA"; their
-  other blanks are still "".
+  backup. The 44 have `overview_url` set to
+  "NA"; their other blanks are still "".
+- The dataset web research pages were removed in session 14 (the user
+  doesn't need them): links, `about_url`, page files, research text and
+  import script. Last commit that has them: `d48012d`. They stay on the
+  public site until `develop` is merged into `main` and pushed. The
+  user's metadata files still have `about_url`, so
+  `import_dataset_overviews.py` must keep ignoring it.
 - **Work only in this folder.** The user restarted the project in
   `/Users/claude/SIDE_WORK/NYCE_project/precipitation_rstar_scoring`
   (different dataset ids); don't change anything there from here.
@@ -114,9 +112,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
   metadata JSON (`my_docs/about_data/dataset_metadata/json/*.json`); keep
   them in step with `app/data/datasets.json` by hand.
   `scripts/import_dataset_overviews.py` lists any differences.
-- Detail panel, top to bottom: "Dataset" (full name, then "Dataset
-  overview" and "Dataset web research" links, each NA until the dataset
-  has an `overview_url` / `about_url`), update status, metadata grid
+- Detail panel, top to bottom: "Dataset" (full name, then the
+  "Dataset overview" link, NA until the dataset has an `overview_url`), update status, metadata grid
   (period, coverage, resolution, frequency, CDR status, Curator, DOI), a
   "Data archive(s)" table (Archive / About), Notes, then a "Data access
   endpoints" table (name + link). No email field (removed in session 13).
@@ -184,8 +181,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
   and push (`git switch main && git merge --ff-only develop && git push
   origin main develop && git switch develop`). The user has done the merge and
   push themselves so far; ask before pushing.
-- `trash` fails in the sandbox (it can't reach the Trash). Move files
-  to `.work/removed/` (git-ignored) instead and tell the user.
+- `trash` works only as a command on its own with absolute paths (see
+  the global CLAUDE.md; worked in session 14).
 - In session 2, `git merge` and `git rm` from Claude's Bash were denied.
   Give the user the command instead, and use `mv`/`trash` plus `git add -A`
   to untrack files. The user also commits on `main` directly at times (e.g.
@@ -222,7 +219,18 @@ was considered and set aside. Revisit when the dataset detail page is built.
   links, no console errors. Then, at the user's request, datasets with
   no `precipitation_basis` (CoCoRaHS, CMAP, WorldClim, TerraClimate) got
   an "NA" data-source tag and filter instead of Gauge-based; they sort
-  last (cards 045-048). Checked in the browser.
+  last (cards 045-048). Checked in the browser. Committed on `develop`
+  (`d48012d`). Then, at the user's request, removed the "Dataset web
+  research" text and links from every panel, the web research link at the
+  top of the overview pages, and `about_url` from `datasets.json`. After
+  the user said yes, moved the 35 web research files to the Trash
+  (`trash` run alone with absolute paths worked): `dataset.html`,
+  `dataset.js`, `dataset-search.js`, `data/dataset_pages.json`, 30 `pt*`
+  files and `scripts/import_dataset_pages.py`; also removed the styles,
+  the `markdown.js` heading ids / plain text exports and the `shared.js`
+  path only they used. Kept the two `notes/dataset-about-pages-*.md` as
+  history. Checked in the browser: dashboard, all 4 archive/instrument
+  pages, all 4 overview pages; old URLs give 404.
   Committed on `develop`; the user merges and pushes.
 
 - Session 13, part 2 (2026-11-21): converted the "## ChatGPT answer"
@@ -446,17 +454,16 @@ was considered and set aside. Revisit when the dataset detail page is built.
    After editing a master file: `python3 scripts/import_dataset_overviews.py`.
 3. Fill the NASA GES DISC and NASA PPS links (and the other blanks) in
    `app/data/archive_links.json`.
-4. Possible: link from the web research pages back to the overview page;
-   decide whether the panel should show more of the new metadata.
+4. Possible: decide whether the panel should show more of the new metadata.
 5. The 44 datasets added in session 14 have no overview page; each needs a master
    metadata JSON file to get an overview page (see the howto). To add a
    dataset: append its object to `datasets.json` with a unique `id`
    (lowercase letters, digits, hyphens), run `python3
    .work/sort_datasets.py`, and add any new archive name to
    `archive_links.json`.
-6. More dataset web research: follow `notes/dataset-about-pages-howto.md`.
-   Ask whether the remaining in-sentence WebFetch/subagent mentions should
-   be reworded.
+6. GPCP's overview still says "Our own web research (GPCP part 6)" in
+   its instruments note. That page is gone; the text comes from the
+   user's master file, so ask before rewording it.
 7. Older open items (from the full list, shown again since session 14):
    USCRN's inferred "Gauge-based" and blank `formal_cdr`; blanks in
    TerraClimate, WorldClim, CMAP, CoCoRaHS. (The nClimGrid-Daily curator

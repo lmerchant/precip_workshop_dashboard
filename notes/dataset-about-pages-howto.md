@@ -1,5 +1,9 @@
 # How the dataset about pages are built (and how to add more)
 
+**Removed 2026-11-30:** the user no longer needs these pages. The files
+and script described below are gone from the project; `d48012d` is the
+last commit that has them. This note is kept only as history.
+
 Built 2026-11-20 (session 9). The agreed format is in
 `notes/dataset-about-pages-plan.md`; the user's original spec is
 `my_docs/about_data/rstar_query_results/dataset_answers/about_dataset_queries/about_pages_format.md`.

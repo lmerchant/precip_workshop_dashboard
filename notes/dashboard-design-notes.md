@@ -41,10 +41,10 @@ access links and more metadata is coming). Shape:
   An `email` key was there too (always blank, public site) until
   2026-11-21, when the user had it removed from the data and the panel.
   Every dataset has all three keys ("" when unknown).
-  Since 2026-11-30, `about_url` and `overview_url` are on every dataset
-  too. The 44 added from the full backup that day have "NA" in both (no
-  page). `hasValue()` in `shared.js` treats missing, "" and "NA" the same;
-  use it before turning a field into a link. The import scripts replace
+  Since 2026-11-30, `overview_url` is on every dataset too ("NA" on the
+  44 added from the full backup that day, which have no overview page).
+  `about_url` and the web research pages it linked to were removed the same day. `hasValue()` in `shared.js` treats missing, "" and "NA" the same;
+  use it before turning a field into a link. The overview import script replaces
   "NA" with the real address when a page is added. The panel shows
   Curator and DOI (doi.org link) in the metadata grid, and a Notes
   section after it.
@@ -193,9 +193,9 @@ there. First one: NOAA NCEI, from the user's research answer
   card. The archive page's "← Back to dashboard" sends them back. Open-card
   ids that match no dataset (old card numbers like `21`) are dropped on load.
 - **Dataset block** (session 8): each panel starts with an h4 "Dataset", the
-  full name (to copy) and "Dataset web research" (was "About dataset"): a link to the dataset's
-  optional `about_url` field in `datasets.json`, or "Dataset web research: NA" when
-  it's missing, blank or "NA" (the user's dataset pages come from another project);
+  full name (to copy) and the "Dataset overview" link (`overview_url`), or
+  "Dataset overview: NA" when it's missing, blank or "NA". The "Dataset
+  web research" link was removed 2026-11-30 (user's request);
   "Update status" is an h5.
 - **Archive page layout**: same navy header as the dashboard (archive name,
   full name, dataset and page counts); white panel with "As of <date>" and

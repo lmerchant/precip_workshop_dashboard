@@ -21,7 +21,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -50,7 +49,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -74,7 +72,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -98,7 +95,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -137,7 +133,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -161,7 +156,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -185,7 +179,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -209,7 +202,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -248,7 +240,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "dataset.html?id=ghcn-d",
       "overview_url": "overview.html?id=ghcn-d"
     },
     {
@@ -277,7 +268,6 @@
           "role": "mirror"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -301,7 +291,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -330,7 +319,6 @@
           "role": "mirror"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -359,7 +347,6 @@
           "role": "mirror"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -383,7 +370,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -407,7 +393,6 @@
           "role": "mirror"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -436,7 +421,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -460,7 +444,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -484,7 +467,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -508,7 +490,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -532,7 +513,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -556,7 +536,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -580,7 +559,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -604,7 +582,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -628,7 +605,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -652,7 +628,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -676,7 +651,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -700,7 +674,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -724,7 +697,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -748,7 +720,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -772,7 +743,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -796,7 +766,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -840,7 +809,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "dataset.html?id=gpcp-daily-v3-3",
       "overview_url": "overview.html?id=gpcp-daily-v3-3"
     },
     {
@@ -869,7 +837,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -908,7 +875,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "",
       "overview_url": "overview.html?id=imerg-late-run-v07"
     },
     {
@@ -937,7 +903,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -961,7 +926,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -985,7 +949,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1014,7 +977,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1038,7 +1000,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1062,7 +1023,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1086,7 +1046,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1115,7 +1074,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1164,7 +1122,6 @@
           "role": "alternative"
         }
       ],
-      "about_url": "dataset.html?id=noaa-ncei-persiann-cdr-v1r1",
       "overview_url": "overview.html?id=noaa-ncei-persiann-cdr-v1r1"
     },
     {
@@ -1188,7 +1145,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1212,7 +1168,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1236,7 +1191,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1260,7 +1214,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     },
     {
@@ -1284,7 +1237,6 @@
           "role": "primary"
         }
       ],
-      "about_url": "NA",
       "overview_url": "NA"
     }
   ]
