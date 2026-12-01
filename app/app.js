@@ -29,6 +29,8 @@ const COL = {
   cdr: "formal_cdr",
   update: "update_status",
   coverage: "spatial_coverage",
+  // Coverage tag and filter (optional; see COVERAGES).
+  coverageGroup: "coverage_group",
   resolution: "resolution",
   frequency: "temporal_frequency",
   curator: "curator",
@@ -66,6 +68,8 @@ function metadataValueHtml(col, value) {
 /* ---------- Derived categories ----------
  * The data has no category field, so the data-source type and coverage
  * are worked out from the text. The first matching rule wins.
+ * Exception: a dataset can name its coverage in "coverage_group" (an id
+ * from COVERAGES), which is used instead of the coverage rules.
  */
 
 const CATEGORIES = [
@@ -91,6 +95,14 @@ const COVERAGES = [
     test: t => /^(global )?land\b/i.test(t) && !/ocean/i.test(t) },
   { id: "quasi-global", label: "Quasi-global",
     test: t => /quasi|near-global|\d+°S\s*[-–]\s*\d+°N/i.test(t) && !/90°S/.test(t) },
+  // World regions. Their text can't be matched reliably (some give only
+  // coordinates), so they are used only through "coverage_group".
+  { id: "africa", label: "Africa", test: () => false },
+  { id: "arctic", label: "Arctic", test: () => false },
+  { id: "asia", label: "Asia", test: () => false },
+  { id: "australasia", label: "Australasia", test: () => false },
+  { id: "europe", label: "Europe", test: () => false },
+  { id: "south-america", label: "South America", test: () => false },
   { id: "global", label: "Global",
     test: () => true },
 ];
@@ -100,7 +112,8 @@ function categoryOf(row) {
 }
 
 function coverageOf(row) {
-  return COVERAGES.find(c => c.test(row[COL.coverage]));
+  return COVERAGES.find(c => c.id === row[COL.coverageGroup]) ||
+    COVERAGES.find(c => c.test(row[COL.coverage]));
 }
 
 function isFormalCDR(row) {
@@ -109,13 +122,14 @@ function isFormalCDR(row) {
 
 // Short "start–end" label for the period-of-record tag, e.g. "1979–present".
 // Start is the first year mentioned (the main record is listed first);
-// the full text is in the detail panel.
+// the full text is in the detail panel. With no year, it's the text up to
+// the first ";" or "(".
 function shortPeriod(text) {
   text = text || "";
   const years = (text.match(/\b(1[89]\d\d|20\d\d)\b/g) || []).map(Number);
-  if (years.length === 0) return text;
+  if (years.length === 0) return text.split(/[;(]/)[0].trim();
   const start = years[0];
-  const ongoing = /present|onward|ongoing|most recent/i.test(text);
+  const ongoing = /present|onward|ongoing|continuing|most recent/i.test(text);
   const end = ongoing ? "present" : Math.max(...years);
   return start === end ? String(start) : `${start}–${end}`;
 }

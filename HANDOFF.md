@@ -1,19 +1,29 @@
 # Handoff — Precipitation Workshop Dashboard
 
-_Last updated: 2026-11-30 (end of session 14)_
+_Last updated: 2026-11-30 (end of session 15)_
 
 ## Start here (next session)
 
 - **Work only in this folder**, not in `precipitation_rstar_scoring` (the
   restarted project).
-- The dashboard has 48 datasets, 4 of them with overview pages. The
-  dataset web research pages are gone (session 14).
-- The user merged and pushed session 14: `main` and `origin/main` are at
-  `b8a8204`. Only the end-of-session handoff commit is newer, on
-  `develop`. `origin/develop` was still at `5cba804` (pushing it is
-  optional). The live site wasn't checked from here.
-- No task is in progress. Ask the user what's next; ideas are in "Next
-  steps".
+- **Waiting on the user:** the 21 inventory CSV datasets are added, but 7
+  questions about them are open. Read
+  `notes/inventory-datasets-plan.md`, especially "Current state & next step".
+  The dashboard now has 69 datasets (21 added). The approved
+  archives and links are on the new cards, except ANUSPLIN (the user must
+  choose a product) and South America (has an archive, but no link found).
+  Checks 1-5 in `notes/inventory-datasets-sources.md` need the user's
+  answers; check 7 asks them to look at the Bureau of Meteorology page.
+  **The user will write their answers in
+  `notes/inventory-datasets-questions.md`**, under each question at
+  `<reply>`. Read it first. A question with only `<reply>` is unanswered, so
+  change nothing for it. Never overwrite the user's replies.
+- Session 15's work is committed on `develop` only; it isn't merged or pushed.
+  Check with `git log --oneline origin/main..develop`. The user merges and
+  pushes, and hasn't said whether to publish before the questions are
+  answered. They also haven't said whether they've looked at the new cards.
+- The user merged and pushed session 14: `main` and `origin/main` were at
+  `b8a8204`. The live site wasn't checked from here.
 
 ## What exists
 
@@ -39,8 +49,8 @@ _Last updated: 2026-11-30 (end of session 14)_
   - `content/archives/<id>/` and `content/instruments/<id>/` — per page:
     `<page>.md` (text), `<page>.json` (research question + "searched on"
     list), `<page>.query.md` (R* query statement)
-  - `data/datasets.json` — the dataset data (48 datasets since session 14:
-    the 47 in the user's backup,
+  - `data/datasets.json` — the dataset data (69 datasets since session 15:
+    21 from the inventory CSVs, the 47 in the user's backup,
     `my_docs/data_backup_all_datasets/datasets.json`, plus IMERG Late Run
     V07; smaller subsets are in `my_docs/about_data/datasets_json/`), including each
     dataset's `access_endpoints` list. This is now the file to edit; format in
@@ -104,9 +114,19 @@ site is on GitHub Pages via the Actions workflow, which publishes `app/` as-is. 
 needed (it can build one page per dataset from the CSV). Next.js static export
 was considered and set aside. Revisit when the dataset detail page is built.
 
-## Current state (after session 14)
+## Current state (after session 15)
 
-- 48 datasets render as cards: GHCN-D, GPCP Daily v3.3, IMERG Late Run
+- 69 datasets: the 48 described below, unchanged, plus 21 regional ones from
+  the inventory CSVs. The 21 have a `coverage_group` field, which gives the
+  new Africa, Arctic, Asia, Australasia, Europe and South America coverage
+  filters. Two, both Canadian, use North America.
+- 19 of the 21 have links (30 in all). ANUSPLIN has no archive or link yet;
+  South America has an archive but no link. The 8 new archive names have
+  blank URLs in `archive_links.json`. None of the 21 has an overview page.
+
+### From session 14 (still true for the other 48)
+
+- 48 of the cards are: GHCN-D, GPCP Daily v3.3, IMERG Late Run
   V07 and PERSIANN-CDR (newer, reviewed entries) plus 44 from the full
   backup. The 44 have `overview_url` set to "NA"; their other blanks are
   still "".
@@ -135,7 +155,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
 - Filters are derived from the data text (no category field exists):
   data source (Merged / Reanalysis / Satellite / Gauge-based / NA; NA =
   no `precipitation_basis`) and coverage
-  (CONUS / North America / Global land / Quasi-global / Global).
+  (CONUS / North America / Global land / Quasi-global / Global, plus the
+  six regions, set by `coverage_group`).
 - Search matches all words across every text field and the endpoint names/URLs.
 - Filters are multi-select (click to add/remove; "All datasets" clears the
   group). Within a group options are OR'd; the two groups are AND'd.
@@ -213,6 +234,24 @@ was considered and set aside. Revisit when the dataset detail page is built.
   only, npm runs in the user's Terminal (see global CLAUDE.md).
 
 ## Session log
+
+- Session 15 (2026-11-30): compared the 3 inventory CSVs (62
+  rows) with the dashboard: 40 already there, 21 added, and 1 skipped (the
+  APHRODITE combined Eurasia summary row; user's choice). CSV 04 is a guide,
+  not a dataset list. Added `coverage_group`, six region filters and two
+  period-tag fixes. CaPA is Merged / blended (user's rule, used for CaPA
+  only; ask about the others). Looked up archives and links on
+  official pages (listed in the sources file). The user said to add them, so
+  20 entries were updated (19 with links, 30 links in all) and checked in
+  the browser. ANUSPLIN was held back. CSV facts weren't changed.
+  Found: HOMPRA-Europe is monthly (CSV says daily), E-OBS v34.0e is out,
+  IMDAA runs to 2020, and NOAA PSL's South America page says "No Dataset".
+  Scripts (in `.work/`, not in git):
+  `add_inventory_datasets.py`, `inventory_sources.py` (`--apply` adds the
+  links; don't re-run it after hand edits), `check_inventory.py`.
+  The 7 open questions are in `notes/inventory-datasets-questions.md`; none
+  were answered by the end of the session. The user asked for the docs to be
+  updated and the work committed on `develop`.
 
 - Session 14 (2026-11-30): added the 44 missing datasets from
   `my_docs/data_backup_all_datasets/datasets.json` with
@@ -445,6 +484,10 @@ was considered and set aside. Revisit when the dataset detail page is built.
 
 ## Next steps
 
+0. **First:** read the user's replies in
+   `notes/inventory-datasets-questions.md`. Make only the changes they
+   answered, following "Current state & next step" in
+   `notes/inventory-datasets-plan.md`. Then check them and commit.
 1. Fill in the missing `precipitation_basis` values (from the user):
    CMAP, WorldClim, TerraClimate and CoCoRaHS are tagged "NA" until
    their `precipitation_basis` is filled in; then re-sort.
@@ -457,15 +500,18 @@ was considered and set aside. Revisit when the dataset detail page is built.
      `www.ncei.noaa.gov/data/precipitation-persiann/access/`): check which
      works.
    After editing a master file: `python3 scripts/import_dataset_overviews.py`.
-3. Fill the NASA GES DISC and NASA PPS links (and the other blanks) in
+3. Fill the NASA GES DISC and NASA PPS links (and the other blanks,
+   including the 8 archive names added in session 15) in
    `app/data/archive_links.json`.
 4. Possible: decide whether the panel should show more of the new metadata.
-5. The 44 datasets added in session 14 have no overview page; each needs a master
+5. The 44 datasets added in session 14 and the 21 added in session 15 have
+   no overview page; each needs a master
    metadata JSON file to get an overview page (see the howto). To add a
    dataset: append its object to `datasets.json` with a unique `id`
    (lowercase letters, digits, hyphens), run `python3
    .work/sort_datasets.py`, and add any new archive name to
-   `archive_links.json`.
+   `archive_links.json`. Set `coverage_group` for a regional dataset (see
+   the design notes, which also cover blank values).
 6. GPCP's overview still says "Our own web research (GPCP part 6)" in
    its instruments note. That page is gone; the text comes from the
    user's master file, so ask before rewording it.

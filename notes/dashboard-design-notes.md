@@ -55,6 +55,15 @@ access links and more metadata is coming). Shape:
   "Dataset 001" card number follows the file order; links use ids, so
   re-sorting doesn't break them (links made before 2026-11-18 used
   numbers and no longer open a card).
+- `coverage_group` (since 2026-11-30, optional): an id from `COVERAGES` in
+  app.js. It sets the coverage tag and filter instead of the text rules. It's
+  on the 21 regional datasets added from the user's inventory CSVs, which
+  would mostly be tagged wrongly by the rules (e.g. Europe as Global). Use it for any new
+  regional dataset. If one gets an overview master file, put it in that
+  file's `dashboard` block too.
+- For unknown values, use "" for `data_archive` and `[]` for
+  `access_endpoints`, never "NA": "NA" would show as an archive name with a
+  `#` link, and text in `access_endpoints` stops the dashboard loading.
 - New fields: add them to each dataset object; to show one in the panel, add
   it to `COL` and `METADATA_FIELDS` in app.js. Search covers every text field
   plus endpoint names and URLs.
@@ -81,14 +90,18 @@ First matching rule wins.
   CDR field → Reanalysis; "satellite"/"microwave"/"IR" → Satellite;
   any other basis → Gauge-based; no basis (blank or "NA") → NA (user's
   choice, 2026-11-30).
-- Coverage: "United States"/"CONUS" → CONUS; "North America"/"Canada" →
+- Coverage: `coverage_group` if set (the only way to get Africa, Arctic,
+  Asia, Australasia, Europe or South America; Asia includes the Middle East,
+  India and Russia); otherwise "United States"/"CONUS" → CONUS; "North America"/"Canada" →
   North America; starts with "land"/"global land" and no ocean → Global land;
   "quasi"/"near-global"/a band like 60°S–60°N (not 90°S) → Quasi-global; else Global.
 - Period tag: first year in the POR text, then "present" if the text says
-  present/onward/most recent, else the latest year.
+  present/onward/ongoing/continuing/most recent, else the latest year. With no
+  year, the text up to the first ";" or "(".
 
-Result on the 48 datasets (2026-11-30): Gauge 16, Satellite 13, Reanalysis 13,
-Merged 2, NA 4; CONUS 6, North America 2, Global land 13, Quasi-global 9, Global 18.
+Result on the 69 datasets (2026-11-30): Gauge 25, Satellite 15, Reanalysis 22,
+Merged 3, NA 4; CONUS 6, North America 4, Global land 13, Quasi-global 9,
+Africa 2, Arctic 3, Asia 5, Australasia 2, Europe 6, South America 1, Global 18.
 
 ## Filters (multi-select, 2026-11-17)
 

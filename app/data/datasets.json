@@ -1,6 +1,146 @@
 {
   "datasets": [
     {
+      "id": "asia-aphrodite-middle-east-me",
+      "name": "APHRODITE Middle East (ME): Asian Precipitation - Highly-Resolved Observational Data Integration Towards Evaluation of Water Resources",
+      "data_archive": "APHRODITE project, Hirosaki University",
+      "precipitation_basis": "Dense gauge interpolation",
+      "period_of_record": "1951-2007",
+      "formal_cdr": "No",
+      "update_status": "Static/legacy research release.",
+      "spatial_coverage": "Middle East domain",
+      "resolution": "0.25°, 0.5°",
+      "temporal_frequency": "Daily",
+      "curator": "Akiyo Yatagai (APHRODITE project)",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "APHRODITE products page (password needed; email the project for access)",
+          "url": "http://aphrodite.st.hirosaki-u.ac.jp/products.html",
+          "role": "primary"
+        },
+        {
+          "name": "DIAS dataset record (download from DIAS currently unavailable)",
+          "url": "https://search.diasjp.net/en/dataset/APHRO_ME",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "asia"
+    },
+    {
+      "id": "asia-aphrodite-monsoon-asia-ma",
+      "name": "APHRODITE Monsoon Asia (MA): Asian Precipitation - Highly-Resolved Observational Data Integration Towards Evaluation of Water Resources",
+      "data_archive": "APHRODITE project, Hirosaki University",
+      "precipitation_basis": "Dense gauge interpolation with orographic treatment",
+      "period_of_record": "1951-2007 V1101; extensions/newer MA releases reach 2015",
+      "formal_cdr": "No",
+      "update_status": "Legacy/research; not a near-real-time operational product.",
+      "spatial_coverage": "60°E-150°E, 15°S-55°N (V1101 MA)",
+      "resolution": "0.25°, 0.5°",
+      "temporal_frequency": "Daily",
+      "curator": "Akiyo Yatagai (APHRODITE project)",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "APHRODITE products page (password needed; email the project for access)",
+          "url": "http://aphrodite.st.hirosaki-u.ac.jp/products.html",
+          "role": "primary"
+        },
+        {
+          "name": "DIAS dataset record (download from DIAS currently unavailable)",
+          "url": "https://search.diasjp.net/en/dataset/APHRO_MA",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "asia"
+    },
+    {
+      "id": "northern-eurasia-aphrodite-russia-ru",
+      "name": "APHRODITE Russia (RU): Asian Precipitation - Highly-Resolved Observational Data Integration Towards Evaluation of Water Resources",
+      "data_archive": "APHRODITE project, Hirosaki University",
+      "precipitation_basis": "Dense gauge interpolation",
+      "period_of_record": "1951-2007",
+      "formal_cdr": "No",
+      "update_status": "Static/legacy research release.",
+      "spatial_coverage": "Northern Eurasia / Russia",
+      "resolution": "0.25°, 0.5°",
+      "temporal_frequency": "Daily",
+      "curator": "Akiyo Yatagai (APHRODITE project)",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "APHRODITE products page (password needed; email the project for access)",
+          "url": "http://aphrodite.st.hirosaki-u.ac.jp/products.html",
+          "role": "primary"
+        },
+        {
+          "name": "DIAS dataset record (download from DIAS currently unavailable)",
+          "url": "https://search.diasjp.net/en/dataset/APHRO_RU",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "asia"
+    },
+    {
+      "id": "india-imd-0-25-daily-gridded-rainfall",
+      "name": "IMD 0.25° Daily Gridded Rainfall: India Meteorological Department",
+      "data_archive": "IMD Pune",
+      "precipitation_basis": "Dense national rain-gauge analysis",
+      "period_of_record": "1901-present in current IMD operational archive; older mirrored releases end earlier",
+      "formal_cdr": "No",
+      "update_status": "National operational/climate product; updated by IMD, access/versioning policies can vary.",
+      "spatial_coverage": "Indian land region (~6.5-38.5°N, 66.5-100°E in standard grid)",
+      "resolution": "0.25°",
+      "temporal_frequency": "Daily",
+      "curator": "India Meteorological Department, Climate Prediction Group (Pune)",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "IMD daily gridded rainfall - NetCDF",
+          "url": "https://imdpune.gov.in/cmpg/Griddata/Rainfall_25_NetCDF.html",
+          "role": "primary"
+        },
+        {
+          "name": "IMD daily gridded rainfall - binary",
+          "url": "https://imdpune.gov.in/cmpg/Griddata/Rainfall_25_Bin.html",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "asia"
+    },
+    {
+      "id": "australia-bureau-of-meteorology-daily-rainfall-grids-agcd-lineage",
+      "name": "AGCD: Australian Gridded Climate Data (Bureau of Meteorology daily rainfall grids)",
+      "data_archive": "NCI Australia",
+      "precipitation_basis": "Gauge-interpolated national analysis",
+      "period_of_record": "1900-present",
+      "formal_cdr": "No",
+      "update_status": "Ongoing; Bureau metadata reports current/ongoing, with annual updates for archive products.",
+      "spatial_coverage": "Australia",
+      "resolution": "0.05° (~5 km)",
+      "temporal_frequency": "Daily; monthly products also available",
+      "curator": "Australian Bureau of Meteorology",
+      "doi": "10.25914/hjqj-0x55",
+      "notes": "The DOI is for the AGCD v1.0.1 snapshot (1900-2022), which includes daily rainfall. AGCD v2.0.0 (10.25914/6009600786063) is monthly rainfall only.",
+      "access_endpoints": [
+        {
+          "name": "NCI AGCD v1.0.1 dataset record (DOI)",
+          "url": "https://doi.org/10.25914/hjqj-0x55",
+          "role": "primary"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "australasia"
+    },
+    {
       "id": "north-america-livneh-gridded-meteorology",
       "name": "Livneh gridded meteorology: North America",
       "data_archive": "NOAA NCEI; NOAA PSL THREDDS",
@@ -134,6 +274,59 @@
         }
       ],
       "overview_url": "NA"
+    },
+    {
+      "id": "europe-e-obs-v33-0e",
+      "name": "E-OBS v33.0e",
+      "data_archive": "C3S Climate Data Store",
+      "precipitation_basis": "Dense station gauge interpolation",
+      "period_of_record": "1 Jan 1950-31 Dec 2025 in v33.0e; continuing",
+      "formal_cdr": "No",
+      "update_status": "Operational climate dataset; new versions about every 6 months.",
+      "spatial_coverage": "Europe, land only; sparse-data areas may be masked",
+      "resolution": "0.1° and 0.25°",
+      "temporal_frequency": "Daily",
+      "curator": "NA",
+      "doi": "10.24381/cds.151d3ec6",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "E-OBS on the Climate Data Store",
+          "url": "https://cds.climate.copernicus.eu/datasets/insitu-gridded-observations-europe",
+          "role": "primary"
+        },
+        {
+          "name": "E-OBS data access (Copernicus surface observations)",
+          "url": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "europe"
+    },
+    {
+      "id": "europe-gpcc-hompra-europe-v2",
+      "name": "HOMPRA-Europe v2: GPCC Homogenized Precipitation Analysis for Europe",
+      "data_archive": "DWD/GPCC",
+      "precipitation_basis": "Homogenized gauge precipitation",
+      "period_of_record": "1951-2015",
+      "formal_cdr": "No",
+      "update_status": "Static research/climate release; designed for trend analysis.",
+      "spatial_coverage": "Europe, land",
+      "resolution": "0.5°, 1.0°, 2.5°",
+      "temporal_frequency": "Daily",
+      "curator": "GPCC, Deutscher Wetterdienst",
+      "doi": "10.5676/DWD_GPCC/HOMPRA_EU_M_V2_050",
+      "notes": "The DOI is for the 0.5° monthly grid. 1.0°: 10.5676/DWD_GPCC/HOMPRA_EU_M_V2_100; 2.5°: 10.5676/DWD_GPCC/HOMPRA_EU_M_V2_250.",
+      "access_endpoints": [
+        {
+          "name": "DWD/GPCC HOMPRA-Europe v2 record and downloads",
+          "url": "https://opendata.dwd.de/climate_environment/GPCC/html/gpcc_hompra_europe_v2_doi_download.html",
+          "role": "primary"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "europe"
     },
     {
       "id": "cpc-unified-gauge-based-daily-precipitation",
@@ -396,6 +589,24 @@
       "overview_url": "NA"
     },
     {
+      "id": "canada-anusplin-canadian-gridded-climate-products",
+      "name": "ANUSPLIN / Canadian gridded climate products",
+      "data_archive": "",
+      "precipitation_basis": "Station interpolation with thin-plate splines",
+      "period_of_record": "Varies by release; long records commonly mid-20th century onward",
+      "formal_cdr": "No",
+      "update_status": "Primarily research/archive products; update depends on specific Environment Canada/NRCan release.",
+      "spatial_coverage": "Canada",
+      "resolution": "Commonly ~10 km or finer, release-dependent",
+      "temporal_frequency": "Daily/monthly, release-dependent",
+      "curator": "NA",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [],
+      "overview_url": "NA",
+      "coverage_group": "north-america"
+    },
+    {
       "id": "north-america-daymet-v4-r1",
       "name": "Daymet: Daily Surface Weather Data on a 1-km Grid for North America, Version 4 R1",
       "data_archive": "ORNL DAAC",
@@ -422,6 +633,24 @@
         }
       ],
       "overview_url": "NA"
+    },
+    {
+      "id": "south-america-noaa-psl-south-america-daily-gridded-precipitation",
+      "name": "NOAA/PSL South America Daily Gridded Precipitation",
+      "data_archive": "NOAA PSL",
+      "precipitation_basis": "Gauge analysis",
+      "period_of_record": "1940-near present",
+      "formal_cdr": "No",
+      "update_status": "Legacy/near-present PSL-hosted product; not a formal CDR.",
+      "spatial_coverage": "South America",
+      "resolution": "1.0° and 2.5°",
+      "temporal_frequency": "Daily",
+      "curator": "Brant Liebmann and Dave Allured",
+      "doi": "NA",
+      "notes": "Described in Liebmann and Allured (2005), doi:10.1175/BAMS-86-11-1567.",
+      "access_endpoints": [],
+      "overview_url": "NA",
+      "coverage_group": "south-america"
     },
     {
       "id": "mswep-v3",
@@ -468,6 +697,266 @@
         }
       ],
       "overview_url": "NA"
+    },
+    {
+      "id": "canada-capa-canadian-precipitation-analysis",
+      "name": "CaPA: Canadian Precipitation Analysis",
+      "data_archive": "MSC Open Data (ECCC)",
+      "precipitation_basis": "Merged analysis: gauge + radar + numerical model background",
+      "period_of_record": "Early 2000s-present (operational system)",
+      "formal_cdr": "No",
+      "update_status": "Operational near-real-time analysis; algorithm/resolution has evolved.",
+      "spatial_coverage": "Canada and adjacent North America",
+      "resolution": "~10 km legacy; finer operational grids in newer systems",
+      "temporal_frequency": "6-hourly / 24-hour accumulations",
+      "curator": "NA",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "RDPA (10 km CaPA) data and documentation",
+          "url": "https://eccc-msc.github.io/open-data/msc-data/nwp_rdpa/readme_rdpa_en",
+          "role": "primary"
+        },
+        {
+          "name": "RDPA on MSC Datamart, with historical archive links",
+          "url": "https://eccc-msc.github.io/open-data/msc-data/nwp_rdpa/readme_rdpa-datamart_en",
+          "role": "alternative"
+        },
+        {
+          "name": "HRDPA (2.5 km CaPA) data and documentation",
+          "url": "https://eccc-msc.github.io/open-data/msc-data/nwp_hrdpa/readme_hrdpa_en",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "north-america"
+    },
+    {
+      "id": "asrv2-arctic-legacy",
+      "name": "ASRv2: Arctic System Reanalysis version 2",
+      "data_archive": "NCAR GDEX",
+      "precipitation_basis": "Polar WRF + data assimilation regional reanalysis; precipitation forecast/model output",
+      "period_of_record": "2000-2016 final archive",
+      "formal_cdr": "No — reanalysis",
+      "update_status": "Static final archive at NCAR; no current operational extension.",
+      "spatial_coverage": "Greater Arctic",
+      "resolution": "15 km",
+      "temporal_frequency": "3-hourly; monthly means",
+      "curator": "NA",
+      "doi": "10.5065/D6X9291B",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "NSF NCAR GDEX dataset d631001",
+          "url": "https://gdex.ucar.edu/datasets/d631001/",
+          "role": "primary"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "arctic"
+    },
+    {
+      "id": "carra1-european-arctic",
+      "name": "CARRA1: Copernicus Arctic Regional Reanalysis",
+      "data_archive": "C3S Climate Data Store",
+      "precipitation_basis": "HARMONIE-AROME Arctic regional reanalysis; precipitation from high-resolution model/forecast fields",
+      "period_of_record": "Sep 1990-present",
+      "formal_cdr": "No — reanalysis",
+      "update_status": "Operational monthly updates with ~2-3 month latency; planned to continue through Mar 2027 during transition to CARRA2.",
+      "spatial_coverage": "Two European-Arctic domains: Greenland/Iceland/eastern Canada and Svalbard/Barents/northern Scandinavia",
+      "resolution": "2.5 km",
+      "temporal_frequency": "3-hourly analyses; hourly forecasts; daily/monthly products",
+      "curator": "NA",
+      "doi": "10.24381/cds.713858f6",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "CARRA single levels (includes precipitation)",
+          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-carra-single-levels",
+          "role": "primary"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "arctic"
+    },
+    {
+      "id": "carra2-pan-arctic",
+      "name": "CARRA2: Copernicus Arctic Regional Reanalysis, second generation",
+      "data_archive": "C3S Climate Data Store",
+      "precipitation_basis": "Second-generation HARMONIE-AROME pan-Arctic reanalysis with improved cloud/precipitation physics",
+      "period_of_record": "Sep 1985/1986-2025 full historical release",
+      "formal_cdr": "No — reanalysis",
+      "update_status": "Full 40-year 1986-2025 release completed May 2026. Monthly timely updating is being implemented, with parallel CARRA1/CARRA2 updates planned from late 2026.",
+      "spatial_coverage": "Pan-Arctic, seamless high-latitude domain",
+      "resolution": "2.5 km",
+      "temporal_frequency": "3-hourly analyses; hourly forecasts; daily/monthly totals and statistics",
+      "curator": "NA",
+      "doi": "10.24381/f5effe24",
+      "notes": "Timely extension beginning 2026-27.",
+      "access_endpoints": [
+        {
+          "name": "CARRA2 pan-Arctic sub-daily data",
+          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-pan-carra",
+          "role": "primary"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "arctic"
+    },
+    {
+      "id": "imdaa-indian-monsoon-region",
+      "name": "IMDAA: Indian Monsoon Data Assimilation and Analysis",
+      "data_archive": "NCMRWF",
+      "precipitation_basis": "NCMRWF/Met Office 4D-Var regional reanalysis; precipitation generated by regional model",
+      "period_of_record": "1979-2018",
+      "formal_cdr": "No — reanalysis",
+      "update_status": "Static 40-year release; not a near-real-time continuation product.",
+      "spatial_coverage": "~15°S-45°N, 30°-120°E",
+      "resolution": "~12 km (0.12°)",
+      "temporal_frequency": "Mostly hourly post-processed fields; analyses at 00, 06, 12, 18 UTC",
+      "curator": "National Centre for Medium Range Weather Forecasting (NCMRWF)",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "NCMRWF reanalysis data portal",
+          "url": "https://rds.ncmrwf.gov.in/",
+          "role": "primary"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "asia"
+    },
+    {
+      "id": "barra2-australasia",
+      "name": "BARRA2: Bureau of Meteorology Atmospheric high-resolution Regional Reanalysis for Australia, Version 2",
+      "data_archive": "NCI Australia",
+      "precipitation_basis": "ACCESS/UM-JULES regional reanalysis nested in ERA5; precipitation generated by high-resolution regional model",
+      "period_of_record": "Jan 1979-present",
+      "formal_cdr": "No — reanalysis",
+      "update_status": "Operational/maintained by Australian Bureau of Meteorology; datasets available through NCI after production/post-processing.",
+      "spatial_coverage": "Australia, New Zealand and Maritime Continent (R2); Australia-wide convection-permitting C2",
+      "resolution": "BARRA-R2 12 km; BARRA-RE2 24 km; BARRA-C2 4.4 km",
+      "temporal_frequency": "Hourly to monthly for R2; finer native output exists for C2",
+      "curator": "Australian Bureau of Meteorology",
+      "doi": "10.25914/1x6g-2v48",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "NCI BARRA2 dataset record (DOI)",
+          "url": "https://doi.org/10.25914/1x6g-2v48",
+          "role": "primary"
+        },
+        {
+          "name": "BARRA2 - AWS Open Data Registry",
+          "url": "https://registry.opendata.aws/australian-bureau-of-meteorology-barra-2/",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "australasia"
+    },
+    {
+      "id": "cerra-land-europe",
+      "name": "CERRA-Land: Copernicus European Regional ReAnalysis Land",
+      "data_archive": "C3S Climate Data Store",
+      "precipitation_basis": "MESCAN precipitation analysis + SURFEX land model; precipitation observations explicitly analyzed",
+      "period_of_record": "Sep 1984-present",
+      "formal_cdr": "No — surface reanalysis",
+      "update_status": "Operational; data added about half-yearly (June/December schedule in CDS).",
+      "spatial_coverage": "Europe",
+      "resolution": "5.5 km",
+      "temporal_frequency": "Daily 24-h analyzed precipitation; hourly forecasts; daily/monthly products",
+      "curator": "Météo-France",
+      "doi": "10.24381/cds.a7f3cd0b",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "CERRA-Land",
+          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-land",
+          "role": "primary"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "europe"
+    },
+    {
+      "id": "cerra-europe",
+      "name": "CERRA: Copernicus European Regional ReAnalysis",
+      "data_archive": "C3S Climate Data Store",
+      "precipitation_basis": "HARMONIE-ALADIN regional atmospheric reanalysis; total precipitation is primarily forecast-model output",
+      "period_of_record": "Sep 1984-present",
+      "formal_cdr": "No — reanalysis",
+      "update_status": "Operational Copernicus product; updated monthly.",
+      "spatial_coverage": "Europe from N. Africa to Scandinavia and Atlantic to Urals",
+      "resolution": "5.5 km deterministic; 11 km ensemble",
+      "temporal_frequency": "Hourly short forecasts for precipitation; 3-hourly analysis times; derived daily/monthly products",
+      "curator": "Swedish Meteorological and Hydrological Institute (SMHI)",
+      "doi": "10.24381/cds.622a565a",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "CERRA single levels (includes precipitation)",
+          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-single-levels",
+          "role": "primary"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "europe"
+    },
+    {
+      "id": "cosmo-rea6-europe-legacy",
+      "name": "COSMO-REA6",
+      "data_archive": "DWD",
+      "precipitation_basis": "DWD regional reanalysis with continuous nudging; precipitation generated by COSMO model physics",
+      "period_of_record": "Jan 1995-Aug 2019",
+      "formal_cdr": "No — reanalysis",
+      "update_status": "Static/completely archived; cannot be extended because ERA-Interim boundary forcing ended.",
+      "spatial_coverage": "Europe / CORDEX EUR-11",
+      "resolution": "0.055° (~6 km)",
+      "temporal_frequency": "15-min 2-D native output; widely archived precipitation hourly, daily, monthly",
+      "curator": "NA",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "DWD open data: COSMO-REA6",
+          "url": "https://opendata.dwd.de/climate_environment/REA/COSMO_REA6/",
+          "role": "primary"
+        },
+        {
+          "name": "COSMO-REA6 information (University of Bonn site)",
+          "url": "https://reanalysis.meteo.uni-bonn.de/?COSMO-REA6",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "europe"
+    },
+    {
+      "id": "uerra-mescan-surfex-europe-legacy",
+      "name": "UERRA / MESCAN-SURFEX",
+      "data_archive": "C3S Climate Data Store",
+      "precipitation_basis": "Regional atmosphere plus optimal-interpolation surface analysis; MESCAN explicitly analyzes daily precipitation",
+      "period_of_record": "1961-Jul 2019",
+      "formal_cdr": "No — reanalysis",
+      "update_status": "Static; no expected updates. Superseded for many applications by CERRA/CERRA-Land.",
+      "spatial_coverage": "Europe; N. Africa to Scandinavia, Atlantic to Urals",
+      "resolution": "11 km UERRA-HARMONIE; 5.5 km MESCAN-SURFEX",
+      "temporal_frequency": "Daily accumulated precipitation analysis; hourly atmospheric forecast output",
+      "curator": "NA",
+      "doi": "10.24381/cds.32b04ec5",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "UERRA single levels (includes precipitation)",
+          "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-uerra-europe-single-levels",
+          "role": "primary"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "europe"
     },
     {
       "id": "cera-20c-global-historical-coupled",
@@ -767,6 +1256,64 @@
         }
       ],
       "overview_url": "NA"
+    },
+    {
+      "id": "africa-arc2",
+      "name": "ARC2: Africa Rainfall Climatology version 2",
+      "data_archive": "NOAA CPC",
+      "precipitation_basis": "Geostationary IR + GTS gauges",
+      "period_of_record": "1983-present",
+      "formal_cdr": "No",
+      "update_status": "Operational/near-real-time NOAA CPC product.",
+      "spatial_coverage": "Africa",
+      "resolution": "0.1°",
+      "temporal_frequency": "Daily",
+      "curator": "NA",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "NOAA CPC ARC2 data directory",
+          "url": "https://ftp.cpc.ncep.noaa.gov/fews/fewsdata/africa/arc2/",
+          "role": "primary"
+        },
+        {
+          "name": "ARC2 daily binary files",
+          "url": "https://ftp.cpc.ncep.noaa.gov/fews/fewsdata/africa/arc2/bin/",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "africa"
+    },
+    {
+      "id": "africa-tamsat-v3-1",
+      "name": "TAMSAT v3.1",
+      "data_archive": "TAMSAT, University of Reading",
+      "precipitation_basis": "Meteosat thermal IR calibrated to gauges",
+      "period_of_record": "1 Jan 1983-present",
+      "formal_cdr": "No",
+      "update_status": "Operational; latency within ~2 days after each pentad.",
+      "spatial_coverage": "African continent incl. Madagascar, land only",
+      "resolution": "0.0375° (~4 km)",
+      "temporal_frequency": "Daily; pentad; dekad; monthly; seasonal",
+      "curator": "NA",
+      "doi": "NA",
+      "notes": "NA",
+      "access_endpoints": [
+        {
+          "name": "TAMSAT data access",
+          "url": "https://research.reading.ac.uk/tamsat/data-access/",
+          "role": "primary"
+        },
+        {
+          "name": "TAMSAT rainfall file download",
+          "url": "https://data.tamsat.org.uk/data-download/rainfall/",
+          "role": "alternative"
+        }
+      ],
+      "overview_url": "NA",
+      "coverage_group": "africa"
     },
     {
       "id": "gpcp-daily-v3-3",
