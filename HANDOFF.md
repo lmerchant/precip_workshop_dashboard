@@ -1,6 +1,19 @@
 # Handoff — Precipitation Workshop Dashboard
 
-_Last updated: 2026-11-30 (session 14)_
+_Last updated: 2026-11-30 (end of session 14)_
+
+## Start here (next session)
+
+- **Work only in this folder**, not in `precipitation_rstar_scoring` (the
+  restarted project).
+- The dashboard has 48 datasets, 4 of them with overview pages. The
+  dataset web research pages are gone (session 14).
+- The user merged and pushed session 14: `main` and `origin/main` are at
+  `b8a8204`. Only the end-of-session handoff commit is newer, on
+  `develop`. `origin/develop` was still at `5cba804` (pushing it is
+  optional). The live site wasn't checked from here.
+- No task is in progress. Ask the user what's next; ideas are in "Next
+  steps".
 
 ## What exists
 
@@ -91,17 +104,15 @@ site is on GitHub Pages via the Actions workflow, which publishes `app/` as-is. 
 needed (it can build one page per dataset from the CSV). Next.js static export
 was considered and set aside. Revisit when the dataset detail page is built.
 
-## Current state (session 14)
+## Current state (after session 14)
 
 - 48 datasets render as cards: GHCN-D, GPCP Daily v3.3, IMERG Late Run
   V07 and PERSIANN-CDR (newer, reviewed entries) plus 44 from the full
-  backup. The 44 have `overview_url` set to
-  "NA"; their other blanks are still "".
+  backup. The 44 have `overview_url` set to "NA"; their other blanks are
+  still "".
 - The dataset web research pages were removed in session 14 (the user
   doesn't need them): links, `about_url`, page files, research text and
-  import script. Last commit that has them: `d48012d`. They stay on the
-  public site until `develop` is merged into `main` and pushed. The
-  user's metadata files still have `about_url`, so
+  import script. Last commit that has them: `d48012d`. The user's metadata files still have `about_url`, so
   `import_dataset_overviews.py` must keep ignoring it.
 - **Work only in this folder.** The user restarted the project in
   `/Users/claude/SIDE_WORK/NYCE_project/precipitation_rstar_scoring`
@@ -113,8 +124,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
   them in step with `app/data/datasets.json` by hand.
   `scripts/import_dataset_overviews.py` lists any differences.
 - Detail panel, top to bottom: "Dataset" (full name, then the
-  "Dataset overview" link, NA until the dataset has an `overview_url`), update status, metadata grid
-  (period, coverage, resolution, frequency, CDR status, Curator, DOI), a
+  "Dataset overview" link, NA until the dataset has an `overview_url`),
+  update status, metadata grid (period, coverage, resolution, frequency, CDR status, Curator, DOI), a
   "Data archive(s)" table (Archive / About), Notes, then a "Data access
   endpoints" table (name + link). No email field (removed in session 13).
   Blank fields and fields holding "NA" both show "NA", never as links
@@ -122,8 +133,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
 - Dataset overview pages (`overview.html?id=<id>`, session 13) for the 4
   reviewed datasets; see `notes/dataset-overview-pages-howto.md`.
 - Filters are derived from the data text (no category field exists):
-  data source (Merged / Reanalysis /
-  Satellite / Gauge-based / NA) and coverage
+  data source (Merged / Reanalysis / Satellite / Gauge-based / NA; NA =
+  no `precipitation_basis`) and coverage
   (CONUS / North America / Global land / Quasi-global / Global).
 - Search matches all words across every text field and the endpoint names/URLs.
 - Filters are multi-select (click to add/remove; "All datasets" clears the
@@ -143,7 +154,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
   table, the Archive column links each name to the archive's website
   (`archive_links.json`; only NOAA NCEI filled in, blanks show as `#`
   links) and the About column has "About archive" when the archive has a
-  page (NOAA NCEI: GHCN-D, GPCP, PERSIANN-CDR), else NA. That link carries the search,
+  page (NOAA NCEI, 11 datasets), else NA. That link carries the search,
   filters and only that card as `open`. The NCEI page (`archive.html?id=noaa-ncei`) shows, under the
   report title: the R* query box, "**Question:**" and a "Searched on" list,
   then the threat-assessment report; at the bottom a "Datasets in this
@@ -163,10 +174,9 @@ was considered and set aside. Revisit when the dataset detail page is built.
   "Searched on", then the report. No dataset list (no dataset field names
   an instrument). The NASA report's "earlier NOAA run" link opens the
   NOAA Satellites page.
-- Git: session 13's commits `f6433ea` (IMERG page removed, 3-dataset
-  subset) and `5cba804` (overview pages, IMERG Late Run, metadata
-  updates) are on `develop` only; the user merges to `main` and pushes.
-  Check `git log --oneline main..develop` to see what isn't published.
+- Git: everything through `b8a8204` is on `main` and pushed
+  (2026-11-30). Check `git log --oneline origin/main..develop` to see
+  what isn't published.
 
 ## Open questions for the user
 
@@ -209,10 +219,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
   `.work/add_backup_datasets.py` (not in git), then re-sorted. "NA" is
   written only for keys the backup lacks (user's request). Claude's
   choices, not confirmed (the user didn't answer these questions): the 4
-  existing entries kept unchanged; the blank `email` key left out; blanks
-  in existing keys left as "".
-  IMERG
-  Final Run's `about_url` is "NA" because its temporary page was removed
+  existing entries kept unchanged; the blank `email` key left out; blanks in existing keys left as "".
+  IMERG Final Run's `about_url` is "NA" because its temporary page was removed
   in session 13. Added `hasValue()` so "NA" never becomes a link. Checked
   in the browser: 48 cards, filter counts, search plus filter, panels,
   overview page with and without data, NCEI dataset list (11), no "NA"
@@ -231,7 +239,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
   path only they used. Kept the two `notes/dataset-about-pages-*.md` as
   history. Checked in the browser: dashboard, all 4 archive/instrument
   pages, all 4 overview pages; old URLs give 404.
-  Committed on `develop`; the user merges and pushes.
+  Committed on `develop` (`b8a8204`); the user merged to `main` and pushed.
 
 - Session 13, part 2 (2026-11-21): converted the "## ChatGPT answer"
   sections of `my_docs/about_data/dataset_metadata/markdown/*.md` (GHCN-D,
@@ -437,10 +445,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
 
 ## Next steps
 
-1. **Session 14:** committed on `develop`; the user checks the 48
-   cards. Publishing: `git log develop..main` was empty
-   on 2026-11-30; check `git log main..develop` for what isn't merged.
-   The user merges and pushes (command under "Working preferences").
+1. Fill in the missing `precipitation_basis` values (from the user):
    CMAP, WorldClim, TerraClimate and CoCoRaHS are tagged "NA" until
    their `precipitation_basis` is filled in; then re-sort.
 2. **The user checks the overview pages and metadata.** Open items in
