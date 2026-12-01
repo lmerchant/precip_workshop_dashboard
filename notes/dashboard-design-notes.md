@@ -40,11 +40,16 @@ access links and more metadata is coming). Shape:
   GPCC datasets. CHIRPS notes had "50°S-50°N land" removed (wrong for v3).
   An `email` key was there too (always blank, public site) until
   2026-11-21, when the user had it removed from the data and the panel.
-  Every dataset has all three keys ("" when unknown). The panel shows
+  Every dataset has all three keys ("" when unknown).
+  Since 2026-11-30, `about_url` and `overview_url` are on every dataset
+  too. The 44 added from the full backup that day have "NA" in both (no
+  page). `hasValue()` in `shared.js` treats missing, "" and "NA" the same;
+  use it before turning a field into a link. The import scripts replace
+  "NA" with the real address when a page is added. The panel shows
   Curator and DOI (doi.org link) in the metadata grid, and a Notes
   section after it.
 - Order (since 2026-11-18): datasets are sorted by data-source tag, then
-  coverage tag (both alphabetical by label), then name, so the dashboard
+  coverage tag (both alphabetical by label, data source "NA" last), then name, so the dashboard
   opens grouped. `.work/sort_datasets.py` (not in git) re-sorts; it copies
   the tag rules from app.js, so update both if the rules change. The
   "Dataset 001" card number follows the file order; links use ids, so
@@ -73,15 +78,17 @@ access links and more metadata is coming). Shape:
 First matching rule wins.
 
 - Data source: "blend"/"merged" in basis → Merged; "reanalysis" in basis or
-  CDR field → Reanalysis; "satellite"/"microwave"/"IR" → Satellite; else Gauge-based.
+  CDR field → Reanalysis; "satellite"/"microwave"/"IR" → Satellite;
+  any other basis → Gauge-based; no basis (blank or "NA") → NA (user's
+  choice, 2026-11-30).
 - Coverage: "United States"/"CONUS" → CONUS; "North America"/"Canada" →
   North America; starts with "land"/"global land" and no ocean → Global land;
   "quasi"/"near-global"/a band like 60°S–60°N (not 90°S) → Quasi-global; else Global.
 - Period tag: first year in the POR text, then "present" if the text says
   present/onward/most recent, else the latest year.
 
-Result on the current CSV: Gauge 15, Satellite 12, Reanalysis 13, Merged 2;
-CONUS 5, North America 2, Global land 11, Quasi-global 9, Global 15.
+Result on the 48 datasets (2026-11-30): Gauge 16, Satellite 13, Reanalysis 13,
+Merged 2, NA 4; CONUS 6, North America 2, Global land 13, Quasi-global 9, Global 18.
 
 ## Filters (multi-select, 2026-11-17)
 
@@ -133,7 +140,8 @@ Colors sampled from the image; all live as variables at the top of `app/styles.c
   card; `--muted-text` is `#5C7A8C` (4.55:1 on white).
 - Data-source tags (from the user): Gauge `#79D49B`, Satellite `#B0ECFF`,
   Reanalysis `#C6B9FB`, Merged `#FFD28A`, all with text `#434343`
-  (`--tag-category-text`; 5.5–7.7:1).
+  (`--tag-category-text`; 5.5–7.7:1). NA is grey `#C9C9C9` with the same
+  text color (about 6:1; Claude's choice).
 
 ## Archive pages (2026-11-17, session 3)
 
@@ -177,7 +185,7 @@ there. First one: NOAA NCEI, from the user's research answer
   `app/data/archive_links.json` (`{ "archive_links": { "<name>": "<url>" } }`,
   one key per name used in `data_archive`; blank = `href="#"` placeholder
   that doesn't jump). "About" is an "About archive" link to the archive's
-  page, or "NA" if it has none. 10 datasets link to NCEI. Add new archive
+  page, or "NA" if it has none. 11 datasets link to NCEI. Add new archive
   names to `archive_links.json` when adding datasets.
 - **Back to the dashboard**: "About archive" links in a dataset panel carry
   the dashboard's `q`, `category`, `coverage` and `open=<that dataset only>`
@@ -187,7 +195,7 @@ there. First one: NOAA NCEI, from the user's research answer
 - **Dataset block** (session 8): each panel starts with an h4 "Dataset", the
   full name (to copy) and "Dataset web research" (was "About dataset"): a link to the dataset's
   optional `about_url` field in `datasets.json`, or "Dataset web research: NA" when
-  it's missing/blank (the user's dataset pages come from another project);
+  it's missing, blank or "NA" (the user's dataset pages come from another project);
   "Update status" is an h5.
 - **Archive page layout**: same navy header as the dashboard (archive name,
   full name, dataset and page counts); white panel with "As of <date>" and

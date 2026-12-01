@@ -58,7 +58,7 @@ const METADATA_FIELDS = [
 // a DOI becomes a doi.org link.
 function metadataValueHtml(col, value) {
   const e = escapeHtml;
-  if (!value) return "NA";
+  if (!hasValue(value)) return "NA";
   if (col === COL.doi) {
     const url = /^https?:\/\//.test(value) ? value : `https://doi.org/${value}`;
     return `<a href="${e(url)}">${e(value)}</a>`;
@@ -79,6 +79,9 @@ const CATEGORIES = [
   { id: "satellite", label: "Satellite",
     test: r => /satellite|microwave|\bIR\b/i.test(r[COL.basis]) },
   { id: "gauge", label: "Gauge-based",
+    test: r => hasValue(r[COL.basis]) },
+  // No precipitation basis given, so the data source isn't known.
+  { id: "na", label: "NA",
     test: () => true },
 ];
 
@@ -244,11 +247,11 @@ function cardHtml(ds) {
         <div class="details-content">
           <h4 class="details-heading caps">Dataset</h4>
           <p class="details-description dataset-full-name">${e(r[COL.name])}</p>
-          <p class="details-description">${r[COL.overview]
+          <p class="details-description">${hasValue(r[COL.overview])
             ? `<a class="dataset-about-link" data-about="${e(r[COL.overview])}" data-dataset="${e(ds.id)}"
                  href="${e(aboutHref(r[COL.overview], ds.id))}">Dataset overview</a>`
             : "<strong>Dataset overview:</strong> NA"}</p>
-          <p class="details-description">${r[COL.about]
+          <p class="details-description">${hasValue(r[COL.about])
             ? `<a class="dataset-about-link" data-about="${e(r[COL.about])}" data-dataset="${e(ds.id)}"
                  href="${e(aboutHref(r[COL.about], ds.id))}">Dataset web research</a>`
             : "<strong>Dataset web research:</strong> NA"}</p>

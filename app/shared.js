@@ -19,6 +19,11 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+// True if a field in datasets.json is filled in: not missing, blank or "NA".
+function hasValue(value) {
+  return Boolean(value) && value !== "NA";
+}
+
 // "no-cache" makes the browser check for a newer file each time, so an
 // edited data file shows up on a normal reload.
 async function fetchJson(path) {

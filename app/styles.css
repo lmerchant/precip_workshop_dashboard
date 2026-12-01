@@ -59,6 +59,8 @@
   --tag-reanalysis-text: var(--tag-category-text);
   --tag-merged-bg: #FFD28A;
   --tag-merged-text: var(--tag-category-text);
+  --tag-na-bg: #C9C9C9;       /* no precipitation basis given */
+  --tag-na-text: var(--tag-category-text);
   --tag-cdr-bg: #1F3244;
   --tag-cdr-text: #FFFFFF;
 
@@ -416,6 +418,7 @@ body {
 .tag-satellite  { background: var(--tag-satellite-bg);  color: var(--tag-satellite-text); }
 .tag-reanalysis { background: var(--tag-reanalysis-bg); color: var(--tag-reanalysis-text); }
 .tag-merged     { background: var(--tag-merged-bg);     color: var(--tag-merged-text); }
+.tag-na         { background: var(--tag-na-bg);         color: var(--tag-na-text); }
 
 .tag-cdr {
   background: var(--tag-cdr-bg);

@@ -1,6 +1,6 @@
 # Handoff — Precipitation Workshop Dashboard
 
-_Last updated: 2026-11-21 (end of session 13)_
+_Last updated: 2026-11-30 (session 14)_
 
 ## What exists
 
@@ -32,10 +32,10 @@ _Last updated: 2026-11-21 (end of session 13)_
   - `content/archives/<id>/` and `content/instruments/<id>/` — per page:
     `<page>.md` (text), `<page>.json` (research question + "searched on"
     list), `<page>.query.md` (R* query statement)
-  - `data/datasets.json` — the dataset data (4 datasets since session 13:
-    GHCN-D, GPCP Daily v3.3, IMERG Late Run V07, PERSIANN-CDR; the user backed up the full
-    47-dataset file and the subsets live in
-    `my_docs/about_data/datasets_json/`), including each
+  - `data/datasets.json` — the dataset data (48 datasets since session 14:
+    the 47 in the user's backup,
+    `my_docs/data_backup_all_datasets/datasets.json`, plus IMERG Late Run
+    V07; smaller subsets are in `my_docs/about_data/datasets_json/`), including each
     dataset's `access_endpoints` list. This is now the file to edit; format in
     `notes/dashboard-design-notes.md`.
   - The old CSV now lives only in `my_docs/about_data/` (not in git).
@@ -99,13 +99,15 @@ site is on GitHub Pages via the Actions workflow, which publishes `app/` as-is. 
 needed (it can build one page per dataset from the CSV). Next.js static export
 was considered and set aside. Revisit when the dataset detail page is built.
 
-## Current state (after session 13)
+## Current state (session 14)
 
-- 4 datasets render as cards: the workshop "kernel" subset (GHCN-D, GPCP
-  Daily v3.3, PERSIANN-CDR, from
-  `my_docs/about_data/datasets_json/datasets-subset-workshop_kernel.json`)
-  plus IMERG Late Run V07. The user backed up the full 47-dataset list;
-  other subsets are in `my_docs/about_data/datasets_json/`.
+- 48 datasets render as cards: GHCN-D, GPCP Daily v3.3, IMERG Late Run
+  V07 and PERSIANN-CDR (newer, reviewed entries) plus 44 from the full
+  backup. The 44 have `about_url` and `overview_url` set to "NA"; their
+  other blanks are still "".
+- **Work only in this folder.** The user restarted the project in
+  `/Users/claude/SIDE_WORK/NYCE_project/precipitation_rstar_scoring`
+  (different dataset ids); don't change anything there from here.
 - Cards are sorted by data-source tag, coverage tag, then name (re-sort
   with `python3 .work/sort_datasets.py` after any rename or new dataset).
 - Dashboard values come from the `dashboard` blocks of the user's
@@ -118,11 +120,13 @@ was considered and set aside. Revisit when the dataset detail page is built.
   (period, coverage, resolution, frequency, CDR status, Curator, DOI), a
   "Data archive(s)" table (Archive / About), Notes, then a "Data access
   endpoints" table (name + link). No email field (removed in session 13).
-  Blank fields show "NA" (label set in `app.js`; the JSON keeps "").
-- Dataset overview pages (`overview.html?id=<id>`, session 13) for all 4
-  datasets; see `notes/dataset-overview-pages-howto.md`.
+  Blank fields and fields holding "NA" both show "NA", never as links
+  (`hasValue()` in `shared.js`).
+- Dataset overview pages (`overview.html?id=<id>`, session 13) for the 4
+  reviewed datasets; see `notes/dataset-overview-pages-howto.md`.
 - Filters are derived from the data text (no category field exists):
-  data source (Gauge-based / Satellite / Reanalysis / Merged) and coverage
+  data source (Merged / Reanalysis /
+  Satellite / Gauge-based / NA) and coverage
   (CONUS / North America / Global land / Quasi-global / Global).
 - Search matches all words across every text field and the endpoint names/URLs.
 - Filters are multi-select (click to add/remove; "All datasets" clears the
@@ -202,6 +206,24 @@ was considered and set aside. Revisit when the dataset detail page is built.
   only, npm runs in the user's Terminal (see global CLAUDE.md).
 
 ## Session log
+
+- Session 14 (2026-11-30): added the 44 missing datasets from
+  `my_docs/data_backup_all_datasets/datasets.json` with
+  `.work/add_backup_datasets.py` (not in git), then re-sorted. "NA" is
+  written only for keys the backup lacks (user's request). Claude's
+  choices, not confirmed (the user didn't answer these questions): the 4
+  existing entries kept unchanged; the blank `email` key left out; blanks
+  in existing keys left as "".
+  IMERG
+  Final Run's `about_url` is "NA" because its temporary page was removed
+  in session 13. Added `hasValue()` so "NA" never becomes a link. Checked
+  in the browser: 48 cards, filter counts, search plus filter, panels,
+  overview page with and without data, NCEI dataset list (11), no "NA"
+  links, no console errors. Then, at the user's request, datasets with
+  no `precipitation_basis` (CoCoRaHS, CMAP, WorldClim, TerraClimate) got
+  an "NA" data-source tag and filter instead of Gauge-based; they sort
+  last (cards 045-048). Checked in the browser.
+  Committed on `develop`; the user merges and pushes.
 
 - Session 13, part 2 (2026-11-21): converted the "## ChatGPT answer"
   sections of `my_docs/about_data/dataset_metadata/markdown/*.md` (GHCN-D,
@@ -407,9 +429,12 @@ was considered and set aside. Revisit when the dataset detail page is built.
 
 ## Next steps
 
-1. **Publish session 13:** the user merges `develop` into `main` and
-   pushes (command under "Working preferences"), then checks the overview
-   pages on the live site.
+1. **Session 14:** committed on `develop`; the user checks the 48
+   cards. Publishing: `git log develop..main` was empty
+   on 2026-11-30; check `git log main..develop` for what isn't merged.
+   The user merges and pushes (command under "Working preferences").
+   CMAP, WorldClim, TerraClimate and CoCoRaHS are tagged "NA" until
+   their `precipitation_basis` is filled in; then re-sort.
 2. **The user checks the overview pages and metadata.** Open items in
    each master file's `review_notes`:
    - IMERG Late Run: no units given.
@@ -423,7 +448,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
    `app/data/archive_links.json`.
 4. Possible: link from the web research pages back to the overview page;
    decide whether the panel should show more of the new metadata.
-5. When more datasets come back from the full list, each needs a master
+5. The 44 datasets added in session 14 have no overview page; each needs a master
    metadata JSON file to get an overview page (see the howto). To add a
    dataset: append its object to `datasets.json` with a unique `id`
    (lowercase letters, digits, hyphens), run `python3
@@ -432,11 +457,10 @@ was considered and set aside. Revisit when the dataset detail page is built.
 6. More dataset web research: follow `notes/dataset-about-pages-howto.md`.
    Ask whether the remaining in-sentence WebFetch/subagent mentions should
    be reworded.
-7. Older open items (from the full 47-dataset list, not shown now):
+7. Older open items (from the full list, shown again since session 14):
    USCRN's inferred "Gauge-based" and blank `formal_cdr`; blanks in
-   TerraClimate, WorldClim, CMAP, CoCoRaHS; **reminder for the user:**
-   double-check the nClimGrid-Daily curator "Kate Willett (NCEI)" (Claude
-   thought Kate Willett is at the UK Met Office).
+   TerraClimate, WorldClim, CMAP, CoCoRaHS. (The nClimGrid-Daily curator
+   is blank in the backup, so the old question about it is closed.)
 8. If instruments should list datasets, add an `instruments` field to
    `datasets.json` and show the list on the instrument pages.
 9. Ask whether the user wants a light-blue margin around the navy panel

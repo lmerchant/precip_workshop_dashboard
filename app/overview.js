@@ -347,7 +347,7 @@ function render(meta, row) {
     ["references", "References", referencesSection(meta.references)],
   ].filter(([, , html]) => html.replace(/<[^>]*>/g, "").trim());
 
-  const research = row.about_url
+  const research = hasValue(row.about_url)
     ? `<p class="summary-link"><a href="${e(`${row.about_url}${backQuery ? `&${backQuery}` : ""}`)}">${e(names.short)} web research</a></p>`
     : "";
   const toc = `
@@ -389,7 +389,7 @@ async function init() {
     return;
   }
   const row = datasets.datasets.find(d => d.id === datasetId);
-  if (!row || !row.overview_url) {
+  if (!row || !hasValue(row.overview_url)) {
     notFound(`There is no overview for the dataset
       <code>${e(datasetId || "(none given)")}</code>.`);
     return;
