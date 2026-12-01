@@ -18,6 +18,7 @@ const CHOICES_KEY = "precip-workshop-dataset-choices";
 // ones have been. So a visitor's earlier choices are kept, anything they
 // uncheck stays unchecked, and an id added here later still gets checked.
 const DEFAULT_CHOICES = [
+  "asos",
   "uscrn-v2",
   "ghcn-d",
   "cocorahs-community-collaborative-rain-hail-and-snow-network",
