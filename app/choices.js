@@ -1,0 +1,116 @@
+/* TEMPORARY: dataset choices (checkboxes and the "Save choices" button).
+ *
+ * Lets a colleague check the datasets they want and download the list as
+ * a CSV file. To remove it, revert the commit that added this file. It is
+ * used only by index.html (the choices bar, this script and choices.css)
+ * and app.js (choiceCheckboxHtml() in cardHtml(), initChoices() in init()).
+ */
+
+const CHOICES_FILE = "dataset_choices.csv";
+
+// Choices are kept in the visitor's own browser. The key is specific to
+// this dashboard because all of a GitHub Pages user's sites share storage.
+const CHOICES_KEY = "precip-workshop-dataset-choices";
+
+function choiceCheckboxHtml(id, name) {
+  return `<label class="choice-box">
+          <input type="checkbox" class="choice-input" value="${escapeHtml(id)}" autocomplete="off">
+          <span class="visually-hidden">Choose ${escapeHtml(name)}</span>
+        </label>`;
+}
+
+// Saved dataset ids. Storage can be blocked or hold something unexpected;
+// the checkboxes then still work, but aren't remembered.
+function loadChoices() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(CHOICES_KEY));
+    return Array.isArray(ids) ? ids : [];
+  } catch {
+    return [];
+  }
+}
+
+function storeChoices(chosen) {
+  try {
+    localStorage.setItem(CHOICES_KEY, JSON.stringify([...chosen]));
+  } catch {
+    // Not remembered; see loadChoices().
+  }
+}
+
+// CSV text with every value quoted, so commas and quotes in names are safe.
+// The byte order mark at the start makes Excel read it as UTF-8 (°, —).
+function choicesCsv(datasets) {
+  const quote = value => `"${String(value).replace(/"/g, '""')}"`;
+  const rows = datasets.map(ds => [ds.id, ds.row.name]);
+  return "﻿" + [["dataset_id", "dataset_name"], ...rows]
+    .map(row => row.map(quote).join(",") + "\r\n").join("");
+}
+
+function downloadCsv(text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = CHOICES_FILE;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  // Give the browser time to start the download first.
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+// Call once the cards are on the page. `datasets` is app.js's list, so the
+// file has every checked dataset, in card order, even ones that the search
+// or filters are hiding.
+function initChoices(datasets) {
+  const list = document.getElementById("datasetList");
+  const status = document.getElementById("choicesStatus");
+  const saveButton = document.getElementById("saveChoices");
+  const clearButton = document.getElementById("clearChoices");
+  const knownIds = new Set(datasets.map(ds => ds.id));
+  let chosen = new Set();
+
+  function show(message = "") {
+    list.querySelectorAll(".choice-input").forEach(box => {
+      box.checked = chosen.has(box.value);
+    });
+    status.textContent = `${chosen.size} selected${message}`;
+    saveButton.disabled = clearButton.disabled = chosen.size === 0;
+  }
+
+  function restore() {
+    chosen = new Set(loadChoices().filter(id => knownIds.has(id)));
+    show();
+  }
+
+  list.addEventListener("change", ev => {
+    const box = ev.target.closest(".choice-input");
+    if (!box) return;
+    if (box.checked) chosen.add(box.value); else chosen.delete(box.value);
+    storeChoices(chosen);
+    show();
+  });
+
+  saveButton.addEventListener("click", () => {
+    downloadCsv(choicesCsv(datasets.filter(ds => chosen.has(ds.id))));
+    show(`. Download started: ${CHOICES_FILE}`);
+  });
+
+  clearButton.addEventListener("click", () => {
+    if (!confirm(`Clear all ${chosen.size} selected?`)) return;
+    chosen.clear();
+    storeChoices(chosen);
+    show();
+    // The button is now disabled, so keep keyboard focus nearby.
+    status.focus();
+  });
+
+  // Keep other open dashboard tabs in step, so one can't overwrite the
+  // other's choices. (The key is null when all storage is cleared.)
+  window.addEventListener("storage", ev => {
+    if (ev.key === CHOICES_KEY || ev.key === null) restore();
+  });
+
+  restore();
+  document.getElementById("choicesBar").hidden = false;
+}

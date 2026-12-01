@@ -236,10 +236,13 @@ function cardHtml(ds) {
   <article class="dataset-card" id="dataset-${ds.id}" data-id="${ds.id}">
     <div class="dataset-header">
       <div class="dataset-number">Dataset ${pad3(ds.number)} / ${e(ds.category.label)}</div>
+      <div class="choice-row"><!-- TEMPORARY: dataset choices -->
+        ${choiceCheckboxHtml(ds.id, r[COL.name])}
       <h3 class="dataset-title">
         <button class="dataset-toggle" type="button"
                 aria-expanded="false" aria-controls="${panelId}">${e(r[COL.name])}</button>
       </h3>
+      </div>
       <p class="dataset-description">${e(r[COL.basis])}</p>
       <div class="dataset-tags">
         <span class="tag tag-${ds.category.id}">${e(ds.category.label)}</span>
@@ -450,6 +453,8 @@ async function init() {
   datasets.forEach(ds => {
     ds.card = list.querySelector(`[data-id="${ds.id}"]`);
   });
+
+  initChoices(datasets); // TEMPORARY: dataset choices (choices.js)
 
   // Restore state from the URL. A "#dataset-<id>" hash (used by the links on
   // the archive page) scrolls to that card; read it now, because

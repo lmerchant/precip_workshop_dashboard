@@ -1,0 +1,120 @@
+/* TEMPORARY: dataset choices. See the top of choices.js. */
+
+/* BAR UNDER THE SEARCH BOX (on the blue dashboard background) */
+
+.choices-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 24px;
+}
+
+.choices-bar[hidden] {
+  display: none;
+}
+
+.choices-button {
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 0;
+  padding: 8px 13px;
+  color: var(--deep-ocean);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.choices-button:hover:enabled {
+  background: var(--ice-blue);
+}
+
+/* White on the blue background is 5.38:1 */
+.choices-button.secondary {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+.choices-button.secondary:hover:enabled {
+  background: var(--deep-ocean);
+}
+
+.choices-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.choices-status {
+  margin: 0;
+  color: var(--header-text);
+}
+
+.choices-bar :focus-visible {
+  outline-color: #FFFFFF;
+}
+
+
+/* CARD CHECKBOXES
+   The card text moves right and the checkbox hangs in the space to its
+   left. Don't set "position" on .choice-row: the title button's ::after
+   must keep covering the whole card header. */
+
+.dataset-header {
+  padding-left: 64px;
+}
+
+.choice-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.choice-row .dataset-title {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Above the title button's ::after, so a click here only checks the box */
+.choice-box {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -2px 8px 0 -40px;
+  cursor: pointer;
+}
+
+.choice-input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background: #FFFFFF center / 16px no-repeat;
+  border: 2px solid var(--deep-ocean);
+  cursor: pointer;
+}
+
+.choice-input:checked {
+  background-color: var(--deep-ocean);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E");
+}
+
+/* High-contrast mode replaces colors, so use the browser's own checkbox */
+@media (forced-colors: active) {
+  .choice-input {
+    appearance: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .dataset-header {
+    padding-left: 52px;
+  }
+
+  .choice-box {
+    margin: -4px 4px 0 -36px;
+  }
+}
