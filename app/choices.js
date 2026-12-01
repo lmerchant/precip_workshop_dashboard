@@ -12,6 +12,21 @@ const CHOICES_FILE = "dataset_choices.csv";
 // this dashboard because all of a GitHub Pages user's sites share storage.
 const CHOICES_KEY = "precip-workshop-dataset-choices";
 
+// Checked to start with: the datasets used in the precipitation_rstar_scoring
+// project, by their ids here (USCRN Daily there is part of uscrn-v2 here).
+// Each is checked only once per browser, and DEFAULTS_KEY remembers which
+// ones have been. So a visitor's earlier choices are kept, anything they
+// uncheck stays unchecked, and an id added here later still gets checked.
+const DEFAULT_CHOICES = [
+  "uscrn-v2",
+  "ghcn-d",
+  "cocorahs-community-collaborative-rain-hail-and-snow-network",
+  "gpcp-daily-v3-3",
+  "imerg-late-run-v07",
+  "noaa-ncei-persiann-cdr-v1r1",
+];
+const DEFAULTS_KEY = "precip-workshop-dataset-choices-defaults";
+
 function choiceCheckboxHtml(id, name) {
   return `<label class="choice-box">
           <input type="checkbox" class="choice-input" value="${escapeHtml(id)}" autocomplete="off">
@@ -19,22 +34,22 @@ function choiceCheckboxHtml(id, name) {
         </label>`;
 }
 
-// Saved dataset ids. Storage can be blocked or hold something unexpected;
+// The list of dataset ids saved under a key. Storage can be blocked or hold something unexpected;
 // the checkboxes then still work, but aren't remembered.
-function loadChoices() {
+function loadIds(key) {
   try {
-    const ids = JSON.parse(localStorage.getItem(CHOICES_KEY));
+    const ids = JSON.parse(localStorage.getItem(key));
     return Array.isArray(ids) ? ids : [];
   } catch {
     return [];
   }
 }
 
-function storeChoices(chosen) {
+function storeIds(key, ids) {
   try {
-    localStorage.setItem(CHOICES_KEY, JSON.stringify([...chosen]));
+    localStorage.setItem(key, JSON.stringify([...ids]));
   } catch {
-    // Not remembered; see loadChoices().
+    // Not remembered; see loadIds().
   }
 }
 
@@ -79,7 +94,14 @@ function initChoices(datasets) {
   }
 
   function restore() {
-    chosen = new Set(loadChoices().filter(id => knownIds.has(id)));
+    chosen = new Set(loadIds(CHOICES_KEY).filter(id => knownIds.has(id)));
+    const applied = loadIds(DEFAULTS_KEY);
+    const newDefaults = DEFAULT_CHOICES.filter(id => knownIds.has(id) && !applied.includes(id));
+    if (newDefaults.length) {
+      newDefaults.forEach(id => chosen.add(id));
+      storeIds(CHOICES_KEY, chosen);
+      storeIds(DEFAULTS_KEY, [...applied, ...newDefaults]);
+    }
     show();
   }
 
@@ -87,7 +109,7 @@ function initChoices(datasets) {
     const box = ev.target.closest(".choice-input");
     if (!box) return;
     if (box.checked) chosen.add(box.value); else chosen.delete(box.value);
-    storeChoices(chosen);
+    storeIds(CHOICES_KEY, chosen);
     show();
   });
 
@@ -99,7 +121,7 @@ function initChoices(datasets) {
   clearButton.addEventListener("click", () => {
     if (!confirm(`Clear all ${chosen.size} selected?`)) return;
     chosen.clear();
-    storeChoices(chosen);
+    storeIds(CHOICES_KEY, chosen);
     show();
     // The button is now disabled, so keep keyboard focus nearby.
     status.focus();
