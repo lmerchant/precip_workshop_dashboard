@@ -9,7 +9,7 @@ _Last updated: 2026-12-01 (session 16)_
 - **Waiting on the user:** the 21 inventory CSV datasets are added, but 7
   questions about them are open. Read
   `notes/inventory-datasets-plan.md`, especially "Current state & next step".
-  The dashboard now has 69 datasets (21 added). The approved
+  The dashboard has 70 datasets (21 from these CSVs, plus ASOS). The approved
   archives and links are on the new cards, except ANUSPLIN (the user must
   choose a product) and South America (has an archive, but no link found).
   Checks 1-5 in `notes/inventory-datasets-sources.md` need the user's
@@ -24,6 +24,15 @@ _Last updated: 2026-12-01 (session 16)_
   2026-12-01: `dataset-choices` at `586fcdb`, and `main` and `develop` at
   `641478c`. They checked the published version and said it works. For
   anything newer, check `git log --oneline origin/main..develop`.
+- **ASOS** (70th dataset, card 006) is on `develop` (`18b5054`, not pushed
+  as of 2026-12-01) and on `dataset-choices` (`bf65f68`, the same change).
+  The card and `overview.json` came from `precipitation_rstar_scoring`;
+  "scored here" in the card notes became "treated here", and `about_url`
+  was dropped. The facts weren't rechecked. There's no ASOS master file in
+  `my_docs/about_data/dataset_metadata/json/`, so
+  `import_dataset_overviews.py` doesn't update it: edit
+  `app/content/datasets/asos/overview.json` directly, or add a master
+  file first.
 - **TEMPORARY checkbox version:** a colleague checks datasets, downloads
   `dataset_choices.csv` (`dataset_id`, `dataset_name`) and emails it to
   the user. Remove it only when the user says so.
@@ -37,15 +46,9 @@ _Last updated: 2026-12-01 (session 16)_
     its USCRN Daily is part of `uscrn-v2` here, so the CSV says
     `uscrn-v2`). Each is checked once per browser, so earlier choices are
     kept and unchecked datasets stay unchecked.
-  - **ASOS is only on `dataset-choices`** (commit `bf65f68`: its card, so
-    70 datasets there and 69 on `develop`/`main`, and its overview page).
-    Its data came from the scoring project; "scored here" in the notes
-    became "treated here". It has no master metadata file in `my_docs/`.
-    To add it to the normal dashboard, if the user wants it, run
-    `git cherry-pick bf65f68` on `develop`.
-  - These `dataset-choices` commits (`8a8227c`, `bf65f68` and the one after
-    it) weren't pushed as of 2026-12-01. After pushing them, run the
-    workflow on `main` by hand.
+  - The three newest `dataset-choices` commits (`8a8227c`, `bf65f68`,
+    `062f1c6`) weren't pushed as of 2026-12-01. Push them, then push `main`
+    (that deploys both versions).
   - `pages.yml` (commit `c80d701` on `develop`) publishes it at
     https://lmerchant.github.io/precip_workshop_dashboard/choices/ next to
     the normal site. Push `dataset-choices` before `main`.
@@ -62,9 +65,8 @@ _Last updated: 2026-12-01 (session 16)_
 Do this after the colleague has emailed `dataset_choices.csv` and no more
 choices are needed. The normal dashboard never had the checkboxes, so this
 only takes down the `/choices/` page. The blue colors and everything else
-on the normal dashboard stay. (ASOS is only in the checkbox version unless
-you copied it over; see step 5.) Run the commands from the project folder, **in this order**, and stop
-if one fails. **Don't delete the `dataset-choices` branch before step 5:**
+on the normal dashboard stay, including ASOS. Run the commands from the
+project folder, **in this order**, and stop if one fails. **Don't delete the `dataset-choices` branch before step 5:**
 the deploy needs it until the workflow change is undone.
 
 1. Save the CSV somewhere safe. Run `git status`; if it lists any changed
@@ -89,11 +91,8 @@ the deploy needs it until the workflow change is undone.
    - https://lmerchant.github.io/precip_workshop_dashboard/ still works.
    - https://lmerchant.github.io/precip_workshop_dashboard/choices/ shows
      "404 File not found".
-5. **If you want to keep ASOS, first copy it to `develop`**, because it's
-   only on this branch: `git switch develop && git cherry-pick bf65f68`,
-   then repeat step 3 to publish it. (Skip this if it's already there.)
-   Then delete the branch, on GitHub and then on this computer. This removes
-   the checkbox code, so skip this step if it might be needed again (keeping
+5. Delete the branch, on GitHub and then on this computer. This removes the
+   checkbox code (ASOS is safe: it's on `develop` too), so skip this step if it might be needed again (keeping
    the branch is harmless once step 4 is done). The second command needs
    `-D` because the branch was never merged:
 
@@ -131,7 +130,7 @@ was done by hand, use that commit instead.
   - `content/archives/<id>/` and `content/instruments/<id>/` — per page:
     `<page>.md` (text), `<page>.json` (research question + "searched on"
     list), `<page>.query.md` (R* query statement)
-  - `data/datasets.json` — the dataset data (69 datasets since session 15:
+  - `data/datasets.json` — the dataset data (70 datasets since session 16: ASOS,
     21 from the inventory CSVs, the 47 in the user's backup,
     `my_docs/data_backup_all_datasets/datasets.json`, plus IMERG Late Run
     V07; smaller subsets are in `my_docs/about_data/datasets_json/`), including each
@@ -196,10 +195,10 @@ site is on GitHub Pages via the Actions workflow, which publishes `app/` as-is. 
 needed (it can build one page per dataset from the CSV). Next.js static export
 was considered and set aside. Revisit when the dataset detail page is built.
 
-## Current state (after session 15)
+## Current state (after session 16)
 
-- 69 datasets: the 48 described below, unchanged, plus 21 regional ones from
-  the inventory CSVs. The 21 have a `coverage_group` field, which gives the
+- 70 datasets: the 48 described below, unchanged, ASOS (see "Start here"),
+  and 21 regional ones from the inventory CSVs. The 21 have a `coverage_group` field, which gives the
   new Africa, Arctic, Asia, Australasia, Europe and South America coverage
   filters. Two, both Canadian, use North America.
 - 19 of the 21 have links (30 in all). ANUSPLIN has no archive or link yet;
@@ -232,7 +231,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
   endpoints" table (name + link). No email field (removed in session 13).
   Blank fields and fields holding "NA" both show "NA", never as links
   (`hasValue()` in `shared.js`).
-- Dataset overview pages (`overview.html?id=<id>`, session 13) for the 4
+- Dataset overview pages (`overview.html?id=<id>`, session 13) for ASOS and the 4
   reviewed datasets; see `notes/dataset-overview-pages-howto.md`.
 - Filters are derived from the data text (no category field exists):
   data source (Merged / Reanalysis / Satellite / Gauge-based / NA; NA =
@@ -258,7 +257,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
   table, the Archive column links each name to the archive's website
   (`archive_links.json`; only NOAA NCEI filled in, blanks show as `#`
   links) and the About column has "About archive" when the archive has a
-  page (NOAA NCEI, 11 datasets), else NA. That link carries the search,
+  page (NOAA NCEI, 12 datasets), else NA. That link carries the search,
   filters and only that card as `open`. The NCEI page (`archive.html?id=noaa-ncei`) shows, under the
   report title: the R* query box, "**Question:**" and a "Searched on" list,
   then the threat-assessment report; at the bottom a "Datasets in this
@@ -326,6 +325,12 @@ was considered and set aside. Revisit when the dataset detail page is built.
   with filtered-out datasets, Clear choices, 320px width. Also checked a
   local copy of the combined site: no checkboxes at `/`, 69 at
   `/choices/`, and archive and back links stay in `/choices/`.
+  Then the 7 datasets from the scoring project were set to start checked.
+  ASOS, the only one without a card, was added to the checkbox version and
+  then, at the user's request, to the normal dashboard. Checked in the
+  browser on both: card, overview page and no console errors. Also checked:
+  filter counts and the back link (normal dashboard), and the 7-row CSV and
+  NCEI dataset list (checkbox version).
 
 - Session 15 (2026-11-30): compared the 3 inventory CSVs (62
   rows) with the dashboard: 40 already there, 21 added, and 1 skipped (the
