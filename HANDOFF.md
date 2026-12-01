@@ -30,15 +30,22 @@ _Last updated: 2026-12-01 (session 16)_
   - The code is only on the `dataset-choices` branch (`586fcdb`:
     `app/choices.js`, `app/choices.css`, marked lines in `index.html` and
     `app.js`). **Never merge that branch into `develop` or `main`.**
-  - Six datasets start checked (`DEFAULT_CHOICES` in `choices.js`, commit
-    `8a8227c`, not pushed as of 2026-12-01): `uscrn-v2`, `ghcn-d`, CoCoRaHS,
-    GPCP Daily, IMERG Late Run and PERSIANN-CDR. They match the datasets in
+  - Seven datasets start checked (`DEFAULT_CHOICES` in `choices.js`):
+    `asos`, `uscrn-v2`, `ghcn-d`, CoCoRaHS, GPCP Daily, IMERG Late Run and
+    PERSIANN-CDR. They match the 7 in
     `precipitation_rstar_scoring/app/data/datasets.json` (its ids differ;
-    its USCRN Daily is part of `uscrn-v2` here). Each is checked once per
-    browser, so earlier choices are kept.
-  - **Waiting on the user:** that project's 7th dataset, ASOS (`asos`), has
-    no card here. If they want it, add the card on `develop`, merge
-    `develop` into `dataset-choices` and add its id to `DEFAULT_CHOICES`.
+    its USCRN Daily is part of `uscrn-v2` here, so the CSV says
+    `uscrn-v2`). Each is checked once per browser, so earlier choices are
+    kept and unchecked datasets stay unchecked.
+  - **ASOS is only on `dataset-choices`** (commit `bf65f68`: its card, so
+    70 datasets there and 69 on `develop`/`main`, and its overview page).
+    Its data came from the scoring project; "scored here" in the notes
+    became "treated here". It has no master metadata file in `my_docs/`.
+    To add it to the normal dashboard, if the user wants it, run
+    `git cherry-pick bf65f68` on `develop`.
+  - These `dataset-choices` commits (`8a8227c`, `bf65f68` and the one after
+    it) weren't pushed as of 2026-12-01. After pushing them, run the
+    workflow on `main` by hand.
   - `pages.yml` (commit `c80d701` on `develop`) publishes it at
     https://lmerchant.github.io/precip_workshop_dashboard/choices/ next to
     the normal site. Push `dataset-choices` before `main`.
@@ -55,7 +62,8 @@ _Last updated: 2026-12-01 (session 16)_
 Do this after the colleague has emailed `dataset_choices.csv` and no more
 choices are needed. The normal dashboard never had the checkboxes, so this
 only takes down the `/choices/` page. The blue colors and everything else
-stay. Run the commands from the project folder, **in this order**, and stop
+on the normal dashboard stay. (ASOS is only in the checkbox version unless
+you copied it over; see step 5.) Run the commands from the project folder, **in this order**, and stop
 if one fails. **Don't delete the `dataset-choices` branch before step 5:**
 the deploy needs it until the workflow change is undone.
 
@@ -81,8 +89,11 @@ the deploy needs it until the workflow change is undone.
    - https://lmerchant.github.io/precip_workshop_dashboard/ still works.
    - https://lmerchant.github.io/precip_workshop_dashboard/choices/ shows
      "404 File not found".
-5. Delete the branch, on GitHub and then on this computer. This removes the
-   checkbox code, so skip this step if it might be needed again (keeping
+5. **If you want to keep ASOS, first copy it to `develop`**, because it's
+   only on this branch: `git switch develop && git cherry-pick bf65f68`,
+   then repeat step 3 to publish it. (Skip this if it's already there.)
+   Then delete the branch, on GitHub and then on this computer. This removes
+   the checkbox code, so skip this step if it might be needed again (keeping
    the branch is harmless once step 4 is done). The second command needs
    `-D` because the branch was never merged:
 
