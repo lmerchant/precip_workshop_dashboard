@@ -126,29 +126,35 @@ Africa 2, Arctic 3, Asia 5, Australasia 2, Europe 6, South America 1, Global 18.
 
 Colors sampled from the image; all live as variables at the top of `app/styles.css`.
 
-- Page (`--page-bg` `#E5EDF0`) shows at the sides; the whole `main.dashboard`
-  (max 1200px) is navy `--deep-ocean` `#1F3244`, no top margin.
-- Header text sits on the navy, indented 32px more than the panels below it.
-  Label line `#A0B6C0`, description and meta `#C8D6DE`, rule `#5C7A8C`,
+Background, header, footer and card colors were updated on 2026-12-01 (user's values).
+
+- Page (`--page-bg` `#F2F9FD`) shows at the sides; the whole `main.dashboard`
+  (max 1200px) is blue `--dashboard-bg` `#3B6F97`, no top margin.
+  `--deep-ocean` `#1F3244` is still used for titles and active filters.
+- Header text sits on the blue, indented 32px more than the panels below it.
+  White is only 5.38:1 on it, so text must be near-white: label line
+  `#E6F0F7` (4.65:1), description and meta `#F2F9FD` (5.05:1), rule `#9AB7C1`,
   title white bold 36px.
-- Search bar: white, on the navy, 24px above the white panel.
+- Search bar: white, on the blue, 24px above the white panel.
 - `.content-panel` (white) holds both the filters and the dataset index, so
   "Dataset index" and the cards sit in the same white area with dividers
   between cards. Filter headings, card labels and the "11 OF 42 DATASETS"
   counter are `--steel-blue` `#5C7A8C` (4.55:1 on white, passes AA).
-- Footer is on the navy in `--on-navy-text` `#A0B6C0` (6.2:1).
+- Footer is on the blue in `--footer-text` `#E6F0F7` (4.65:1).
 - Active filter button `#1F3244`; inactive `#E3EDF0`.
 
-### Card colors (2026-11-17, from the user)
+### Card colors (from the user; updated 2026-12-01)
 
-- Page background `#D5E3EF` (`--page-bg`; was `#90A8BE` until session 4).
-- Card `#E4EBF0` (`--dataset-card-bg`; was `#E3E8EC`) with a 4px `#235C70` line under each
+- Page background `#F2F9FD` (`--page-bg`; was `#D5E3EF`).
+- Card `#CDDFE9` (`--dataset-card-bg`; was `#E4EBF0`) with a 4px `#235C70` line under each
   card (`--dataset-card-rule`); the last card has no line.
-- Card header on hover and while open: `#CAD8E3` (`--dataset-card-hover`; was `#DAE4EC`).
+- Card header on hover and while open: `#B1D5E9` (`--dataset-card-hover`; was `#CAD8E3`).
 - Open panel background white (`--dataset-details-bg`).
-- Contrast fixes for the grey cards: card label line ("DATASET 008 /
-  REANALYSIS") uses `--dataset-label-text` `#46606F` (steel-blue was 3.5:1; darkened from
-  `#4A6575` in session 4 to pass 4.5:1 on the darker `#CAD8E3` hover);
+- Contrast fixes for the blue cards: card label line ("DATASET 008 /
+  REANALYSIS") uses `--dataset-label-text` `#3F5866` (5.48:1 on the card, 4.85:1 on hover;
+  `#46606F` was 4.29:1 on the new hover), also used for the overview pages'
+  "On this page" heading. Tightest pairs: links `#2B5FB4` on the card
+  color (archive page dataset list, 4.51:1), descriptions on hover (4.65:1);
   the plain tags (coverage, period) are white so they don't vanish into the
   card; `--muted-text` is `#5C7A8C` (4.55:1 on white).
 - Data-source tags (from the user): Gauge `#79D49B`, Satellite `#B0ECFF`,
@@ -210,7 +216,7 @@ there. First one: NOAA NCEI, from the user's research answer
   "Dataset overview: NA" when it's missing, blank or "NA". The "Dataset
   web research" link was removed 2026-11-30 (user's request);
   "Update status" is an h5.
-- **Archive page layout**: same navy header as the dashboard (archive name,
+- **Archive page layout**: same blue header as the dashboard (archive name,
   full name, dataset and page counts); white panel with "As of <date>" and
   the Markdown text (its `#` title becomes the page's `<h2>`, so the
   archive name is the only `<h1>`); a grey "Datasets in this archive" list.

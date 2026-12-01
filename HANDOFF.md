@@ -160,9 +160,10 @@ was considered and set aside. Revisit when the dataset detail page is built.
 - Search matches all words across every text field and the endpoint names/URLs.
 - Filters are multi-select (click to add/remove; "All datasets" clears the
   group). Within a group options are OR'd; the two groups are AND'd.
-- Look: navy dashboard panel (max 1200px wide) on a #D5E3EF page, #E4EBF0
-  cards with a 4px #235C70 rule, #CAD8E3 hover/open header, #46606F card
-  label text, white open panel, bright
+- Look (colors updated 2026-12-01): #3B6F97 blue
+  dashboard panel (max 1200px wide) on a #F2F9FD page, #CDDFE9
+  cards with a 4px #235C70 rule, #B1D5E9 hover/open header, #3F5866 card
+  label text, near-white header/footer text, white open panel, bright
   data-source tags with #434343 text. All text passes WCAG AA; details in
   `notes/dashboard-design-notes.md`.
 - Search, filters and open cards are stored in the URL

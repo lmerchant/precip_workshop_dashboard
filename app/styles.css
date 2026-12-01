@@ -7,20 +7,21 @@
 
 :root {
   --navy: #0B1620;
-  --deep-ocean: #1F3244;     /* header, headings, active filters */
+  --deep-ocean: #1F3244;     /* headings, titles, active filters */
   --ocean-slate: #2A5367;
   --steel-blue: #5C7A8C;
   --mist-blue: #9AB7C1;
   --ice-blue: #E3EDF0;
 
-  --page-bg: #D5E3EF;       /* light blue page around the navy dashboard */
+  --page-bg: #F2F9FD;       /* pale blue page around the dashboard */
+  --dashboard-bg: #3B6F97;  /* header and dashboard background */
 
   /* Dataset cards */
-  --dataset-card-bg: #E4EBF0;
-  --dataset-card-hover: #CAD8E3;   /* hover and open (selected) card header */
+  --dataset-card-bg: #CDDFE9;
+  --dataset-card-hover: #B1D5E9;   /* hover and open (selected) card header */
   --dataset-card-rule: #235C70;    /* 4px line under each card */
   --dataset-details-bg: #FFFFFF;
-  --dataset-label-text: #46606F;   /* steel-blue darkened to pass AA on the card colors (4.57:1 on hover) */
+  --dataset-label-text: #3F5866;   /* 5.48:1 on the card, 4.85:1 on hover (was #46606F, 4.29:1) */
   --card-bg: #FFFFFF;
   --panel-bg: #EDF3F5;
 
@@ -30,18 +31,18 @@
 
   --divider: #D5E0E4;
 
-  /* Header text on the navy band */
-  --header-label: #A0B6C0;
-  --header-text: #C8D6DE;
-  --header-rule: #5C7A8C;
+  /* Header text on --dashboard-bg (white is 5.38:1, so text must be near-white) */
+  --header-label: #E6F0F7;   /* 4.65:1 (was #A0B6C0, 2.55:1) */
+  --header-text: #F2F9FD;    /* 5.05:1 (was #C8D6DE, 3.62:1) */
+  --header-rule: #9AB7C1;    /* decorative line */
 
-  /* Footer text on the navy dashboard background */
-  --on-navy-text: #A0B6C0;
+  /* Footer text on --dashboard-bg */
+  --footer-text: #E6F0F7;    /* 4.65:1 */
 
   --tag-blue-bg: #D5E5EA;
   --tag-blue-text: #315D76;
 
-  --tag-slate-bg: #FFFFFF;    /* white so tags stand out on the grey cards */
+  --tag-slate-bg: #FFFFFF;    /* white so tags stand out on the blue cards */
   --tag-slate-text: #405B68;
 
   --tag-neutral-bg: #FFFFFF;
@@ -87,7 +88,7 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 32px 32px;
-  background: var(--deep-ocean);   /* the whole dashboard sits on navy */
+  background: var(--dashboard-bg);   /* the whole dashboard sits on blue */
 }
 
 .visually-hidden {
@@ -108,7 +109,7 @@ body {
 /* 3. HEADER */
 
 .dashboard-header {
-  background: var(--deep-ocean);
+  background: var(--dashboard-bg);
   color: #FFFFFF;
   padding: 72px 32px 56px;
 }
@@ -618,7 +619,7 @@ body {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
   letter-spacing: 1px;
-  color: var(--on-navy-text);
+  color: var(--footer-text);
 }
 
 
@@ -923,7 +924,7 @@ body {
   font-weight: 500;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: var(--muted-text);
+  color: var(--dataset-label-text);
   margin: 0 0 8px;
   padding-top: 0;
   border-top: none;
