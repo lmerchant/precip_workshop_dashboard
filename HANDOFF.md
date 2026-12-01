@@ -21,18 +21,23 @@ _Last updated: 2026-12-01 (session 16)_
 - The user pushed session 15 (`7571549`, with the 21 datasets) to `main`
   on 2026-11-30. They haven't said whether they've looked at the new cards.
 - The user pushed session 16 (blue colors, temporary checkbox version) on
-  2026-12-01: `dataset-choices` at `586fcdb`, and `main` and `develop` at
-  `641478c`. They checked the published version and said it works. For
-  anything newer, check `git log --oneline origin/main..develop`.
-- **ASOS** (70th dataset, card 006) is on `develop` (`18b5054`, not pushed
-  as of 2026-12-01) and on `dataset-choices` (`bf65f68`, the same change).
+  2026-12-01, including ASOS and the 7 checked datasets: `dataset-choices`
+  at `062f1c6`, and `main` and `develop` at `c39ee9d`. They said it works.
+  For anything newer, check `git log --oneline origin/main..develop`.
+- **ASOS** (70th dataset, card 006) stays on this dashboard for good (the
+  user's choice). It's published on `main` (`18b5054`) and on
+  `dataset-choices` (`bf65f68`, the same change).
   The card and `overview.json` came from `precipitation_rstar_scoring`;
   "scored here" in the card notes became "treated here", and `about_url`
-  was dropped. The facts weren't rechecked. There's no ASOS master file in
-  `my_docs/about_data/dataset_metadata/json/`, so
-  `import_dataset_overviews.py` doesn't update it: edit
-  `app/content/datasets/asos/overview.json` directly, or add a master
-  file first.
+  was dropped. The facts weren't rechecked. Its master file,
+  `my_docs/about_data/dataset_metadata/json/asos_dataset-metadata.json`
+  (not in git), was copied on 2026-12-01 from that project's
+  `rstar-pipeline/input/dataset-metadata/`, with the same wording change.
+  Its Markdown source and web research are only in that project. ASOS now
+  works like the other four: edit the master file and run
+  `import_dataset_overviews.py`, not `overview.json` directly. The script
+  ran with no changes to `app/` and no differences. The two projects'
+  copies are separate.
 - **TEMPORARY checkbox version:** a colleague checks datasets, downloads
   `dataset_choices.csv` (`dataset_id`, `dataset_name`) and emails it to
   the user. Remove it only when the user says so.
@@ -46,9 +51,6 @@ _Last updated: 2026-12-01 (session 16)_
     its USCRN Daily is part of `uscrn-v2` here, so the CSV says
     `uscrn-v2`). Each is checked once per browser, so earlier choices are
     kept and unchecked datasets stay unchecked.
-  - The three newest `dataset-choices` commits (`8a8227c`, `bf65f68`,
-    `062f1c6`) weren't pushed as of 2026-12-01. Push them, then push `main`
-    (that deploys both versions).
   - `pages.yml` (commit `c80d701` on `develop`) publishes it at
     https://lmerchant.github.io/precip_workshop_dashboard/choices/ next to
     the normal site. Push `dataset-choices` before `main`.
@@ -277,7 +279,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
   "Searched on", then the report. No dataset list (no dataset field names
   an instrument). The NASA report's "earlier NOAA run" link opens the
   NOAA Satellites page.
-- Git: everything through `641478c` is on `main` and pushed
+- Git: everything through `c39ee9d` is on `main` and pushed
   (2026-12-01). Check `git log --oneline origin/main..develop` to see
   what isn't published.
 
@@ -590,6 +592,10 @@ was considered and set aside. Revisit when the dataset detail page is built.
    their `precipitation_basis` is filled in; then re-sort.
 2. **The user checks the overview pages and metadata.** Open items in
    each master file's `review_notes`:
+   - ASOS: the card's curator line names Kenneth Boutin from 2024
+     documents, and the research has low confidence that this is still
+     current (an undated LinkedIn snippet names someone else). Check it.
+     The other ASOS notes explain which sources and links were used.
    - IMERG Late Run: no units given.
    - PERSIANN-CDR: bias adjustment said to use GPCP v2.2 (may be out of
      date; check the User Guide); two NCEI download links
