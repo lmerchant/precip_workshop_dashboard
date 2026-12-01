@@ -20,9 +20,10 @@ _Last updated: 2026-12-01 (session 16)_
   change nothing for it. Never overwrite the user's replies.
 - The user pushed session 15 (`7571549`, with the 21 datasets) to `main`
   on 2026-11-30. They haven't said whether they've looked at the new cards.
-- Session 16 (blue colors, temporary checkbox version) is committed but
-  not pushed. Check with `git log --oneline origin/main..develop` and
-  `git branch -r` (is `origin/dataset-choices` there?).
+- The user pushed session 16 (blue colors, temporary checkbox version) on
+  2026-12-01: `dataset-choices` at `586fcdb`, and `main` and `develop` at
+  `641478c`. They checked the published version and said it works. For
+  anything newer, check `git log --oneline origin/main..develop`.
 - **TEMPORARY checkbox version:** a colleague checks datasets, downloads
   `dataset_choices.csv` (`dataset_id`, `dataset_name`) and emails it to
   the user. Remove it only when the user says so.
@@ -35,12 +36,56 @@ _Last updated: 2026-12-01 (session 16)_
   - To update it: merge `develop` into `dataset-choices`, push, then run
     the workflow on `main` from the Actions tab (a push to
     `dataset-choices` alone doesn't deploy).
-  - To remove it: on `develop`, `git revert c80d701`; merge to `main`,
-    push and wait for the deploy. Only then delete `dataset-choices`
-    locally and on GitHub (deleting it first makes deploys fail).
+  - To remove it: follow "Remove the checkbox version" below, in order.
   - The CSV starts with a UTF-8 byte order mark for Excel; read it in
-    Python with `encoding="utf-8-sig"`. A real download wasn't tested
-    (the CSV contents were).
+    Python with `encoding="utf-8-sig"`. Claude checked the CSV contents but
+    not a real download.
+
+## Remove the checkbox version (steps for the user)
+
+Do this after the colleague has emailed `dataset_choices.csv` and no more
+choices are needed. The normal dashboard never had the checkboxes, so this
+only takes down the `/choices/` page. The blue colors and everything else
+stay. Run the commands from the project folder, **in this order**, and stop
+if one fails. **Don't delete the `dataset-choices` branch before step 5:**
+the deploy needs it until the workflow change is undone.
+
+1. Save the CSV somewhere safe. Run `git status`; if it lists any changed
+   files, commit them first. (The `git push` in step 3 also publishes
+   anything else committed on `develop`.)
+2. Undo the workflow change on `develop`. This makes a new commit:
+
+       git switch develop && git revert --no-edit c80d701
+
+   If it reports a conflict, run `git revert --abort`. Then, in
+   `.github/workflows/pages.yml`, delete the `# TEMPORARY` comment lines,
+   the second `actions/checkout@v4` step (with its `ref: dataset-choices`
+   and `path: choices-branch` lines) and the `cp -R` step. Keep the first
+   checkout step. Commit the change on `develop`.
+3. Publish it:
+
+       git switch main && git merge --ff-only develop && git push origin main develop && git switch develop
+
+4. On GitHub, open the Actions tab and wait for the deploy to succeed. Then
+   check both pages (hard-refresh them; an old copy can show for a few
+   minutes):
+   - https://lmerchant.github.io/precip_workshop_dashboard/ still works.
+   - https://lmerchant.github.io/precip_workshop_dashboard/choices/ shows
+     "404 File not found".
+5. Delete the branch, on GitHub and then on this computer. This removes the
+   checkbox code, so skip this step if it might be needed again (keeping
+   the branch is harmless once step 4 is done). The second command needs
+   `-D` because the branch was never merged:
+
+       git push origin --delete dataset-choices
+       git branch -D dataset-choices
+
+6. Ask Claude to remove the checkbox notes and this section from
+   `HANDOFF.md`.
+
+To bring the checkbox version back later (if the branch was kept), run
+`git revert` on the commit made in step 2, then repeat step 3. If step 2
+was done by hand, use that commit instead.
 
 ## What exists
 
@@ -213,8 +258,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
   "Searched on", then the report. No dataset list (no dataset field names
   an instrument). The NASA report's "earlier NOAA run" link opens the
   NOAA Satellites page.
-- Git: everything through `7571549` is on `main` and pushed
-  (2026-11-30). Check `git log --oneline origin/main..develop` to see
+- Git: everything through `641478c` is on `main` and pushed
+  (2026-12-01). Check `git log --oneline origin/main..develop` to see
   what isn't published.
 
 ## Open questions for the user
