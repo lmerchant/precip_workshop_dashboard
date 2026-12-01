@@ -30,6 +30,15 @@ _Last updated: 2026-12-01 (session 16)_
   - The code is only on the `dataset-choices` branch (`586fcdb`:
     `app/choices.js`, `app/choices.css`, marked lines in `index.html` and
     `app.js`). **Never merge that branch into `develop` or `main`.**
+  - Six datasets start checked (`DEFAULT_CHOICES` in `choices.js`, commit
+    `8a8227c`, not pushed as of 2026-12-01): `uscrn-v2`, `ghcn-d`, CoCoRaHS,
+    GPCP Daily, IMERG Late Run and PERSIANN-CDR. They match the datasets in
+    `precipitation_rstar_scoring/app/data/datasets.json` (its ids differ;
+    its USCRN Daily is part of `uscrn-v2` here). Each is checked once per
+    browser, so earlier choices are kept.
+  - **Waiting on the user:** that project's 7th dataset, ASOS (`asos`), has
+    no card here. If they want it, add the card on `develop`, merge
+    `develop` into `dataset-choices` and add its id to `DEFAULT_CHOICES`.
   - `pages.yml` (commit `c80d701` on `develop`) publishes it at
     https://lmerchant.github.io/precip_workshop_dashboard/choices/ next to
     the normal site. Push `dataset-choices` before `main`.
