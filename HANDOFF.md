@@ -159,7 +159,7 @@ pushes (ask before pushing).
   also has an "NCAR GDEX" archive page whose `data_archive_names` are
   "NSF NCAR GDEX" and "NSF NCAR GDEX (copy)"; this dashboard has no GDEX
   page, so nothing was changed then. Later in session 18 the user asked for
-  the GDEX page (see "NCAR GDEX archive page" below).
+  the GDEX page (see "NCAR GDEX and other archive pages" below).
 - The checkbox site: the user's `git merge develop` on `dataset-choices`
   hit add/add conflicts in `app/data/datasets.json` and
   `app/content/datasets/asos/overview.json` (ASOS had been added on both
@@ -169,7 +169,7 @@ pushes (ask before pushing).
   `dataset-choices` differed from `develop` only by the checkbox code.
   Not pushed yet. Future merges of `develop` should go through cleanly.
 
-## NCAR GDEX archive page (session 18)
+## NCAR GDEX and other archive pages (session 18)
 
 - `archive.html?id=ncar-gdex`, copied from `precipitation_rstar_scoring`
   (`app/content/archives/ncar-gdex/` and its `archives.json` entry,
@@ -186,8 +186,27 @@ pushes (ask before pushing).
   here (that project doesn't have those datasets). So the page lists 5
   datasets: PRISM, ASRv2, JRA-3Q, JRA-55 and NARR. Remove "NCAR GDEX" from
   the list if the user wants only what that project lists.
-- That project also has archive pages for NOAA PSL, ORNL DAAC, PRISM, UCSB
-  CHC and NOAA CPC, which aren't here.
+- Then, at the user's request, that project's other archive pages too
+  (`dbb6ff9`): NOAA PSL (resilience + threats), ORNL DAAC (resilience +
+  threats), PRISM Climate Group, UCSB CHC and NOAA CPC (resilience only),
+  all as of 2026-12-03, listed after NCAR GDEX in that project's order.
+  NOAA NCEI's page is identical in both projects. Changes made while
+  copying:
+  - `scripts/research_text.py` tool-note cleanup on every page, plus one
+    by hand in ORNL DAAC resilience ("(STAC record read through
+    WebFetch)" → "(STAC record)"). Left as they are, like on the
+    earlier pages: sentences about the evidence that name a subagent or
+    an extract (ORNL DAAC resilience line 18, threats "What is not said",
+    NOAA CPC's "Stopping point" gap).
+  - UCSB CHC: "The Part 4 run covers funding: … ([Part 4 answer](a
+    CHIRPS web research page that doesn't exist here))" → "On funding, …
+    ([CHIRPS v3 overview](overview.html?id=chirps-v3#people))"; the
+    overview's People note has the same award (G24AC00087, to March 2029).
+  - NOAA PSL's `data_archive_names` also has "NOAA PSL THREDDS" (Livneh
+    uses it here), so the page lists 14 datasets.
+  - The NOAA CPC page's link to the PSL resilience tab works as it is.
+- Every archive name on the six new pages now has an "About archive" link
+  in the panels; the R* metadata row lists 7 archives and 3 instruments.
 - The checkbox site still has the old cards until `develop` is merged into
   `dataset-choices` (see "To update it" above).
 
@@ -400,7 +419,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
 - `app/` is self-contained; the only outside resource is Google Fonts (IBM
   Plex), which the user chose to keep.
 - "R* metadata" row (session 6) under the coverage filters: one link per
-  `archives.json` entry — NOAA NCEI and NCAR GDEX (archives), NOAA Satellites, NASA
+  `archives.json` entry — NOAA NCEI, NCAR GDEX, NOAA PSL, ORNL DAAC,
+  PRISM Climate Group, UCSB CHC, NOAA CPC (archives), NOAA Satellites, NASA
   Satellites, NOAA Rain Gauges (instruments, "— about this instrument").
   Links carry the full dashboard state (every open card).
 - Instrument pages: same layout as the NCEI page, header label
@@ -451,9 +471,16 @@ was considered and set aside. Revisit when the dataset detail page is built.
 
 ## Session log
 
+- Session 18 (2026-12-04), part 4: the user's merge and publish commands
+  worked (they said so). Brought over the NOAA PSL, ORNL DAAC, PRISM,
+  UCSB CHC and NOAA CPC archive pages (see "NCAR GDEX and other archive
+  pages"). Checked in the browser: all 5 pages and their 8 tabs
+  (question, Searched on, report), dataset lists, the CPC → PSL and
+  CHC → overview links, panel "About archive" links, the R* row, no
+  console errors.
 - Session 18 (2026-12-04), part 3: resolved the `dataset-choices` merge
   conflict (`20586f1`) and brought over the NCAR GDEX archive page (see
-  "NCAR GDEX archive page"). Checked in the browser: both tabs, the link
+  "NCAR GDEX and other archive pages"). Checked in the browser: both tabs, the link
   from the threats tab to the resilience tab, the 5-dataset list, back link
   with search and open card, NARR's "About archive" link, the R* metadata
   row, no console errors.
