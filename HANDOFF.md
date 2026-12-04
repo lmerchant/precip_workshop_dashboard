@@ -1,6 +1,6 @@
 # Handoff — Precipitation Workshop Dashboard
 
-_Last updated: 2026-12-04 (session 17)_
+_Last updated: 2026-12-04 (session 18)_
 
 ## Two GitHub repos (set up 2026-12-04)
 
@@ -97,7 +97,13 @@ pushes (ask before pushing).
   - The code is only on the `dataset-choices` branch (`586fcdb`:
     `app/choices.js`, `app/choices.css`, marked lines in `index.html` and
     `app.js`). **Never merge that branch into `develop` or `main`.**
-  - Seven datasets start checked (`DEFAULT_CHOICES` in `choices.js`):
+  - Thirteen datasets start checked (`DEFAULT_CHOICES` in `choices.js`).
+    Session 18 (`694ae86`, not pushed yet) added six with R* scoring pages
+    in `precipitation_rstar_scoring`: `conus-nclimgrid-daily-v1`,
+    `conus-prism-time-series`, `cpc-unified-gauge-based-daily-precipitation`,
+    `north-america-daymet-v4-r1`, `narr-north-america`, `chirps-v3`.
+    Their cards and metadata here were **not** updated from that project's
+    newer research (none has an overview page here). The first seven:
     `asos`, `uscrn-v2`, `ghcn-d`, CoCoRaHS, GPCP Daily, IMERG Late Run and
     PERSIANN-CDR. They match the 7 in
     `precipitation_rstar_scoring/app/data/datasets.json` (its ids differ;
@@ -374,6 +380,14 @@ was considered and set aside. Revisit when the dataset detail page is built.
   only, npm runs in the user's Terminal (see global CLAUDE.md).
 
 ## Session log
+
+- Session 18 (2026-12-04): six more datasets start checked on the
+  checkbox version (13 in all; see "Start here"), committed on
+  `dataset-choices` as `694ae86`. Checked in the browser: a fresh visitor
+  gets 13 checked; a visitor who already had the old 7 (with one
+  unchecked) gets the six added and the unchecked one stays unchecked; no
+  console errors. To publish: `git push origin dataset-choices`, then run
+  the Pages workflow on `main` from the Actions tab.
 
 - Session 16 (2026-12-01): new blue colors from the user, with text colors
   adjusted for WCAG AA (`ecee9e2`; details in the design notes). Added the
