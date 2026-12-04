@@ -20,6 +20,33 @@
       ]
     },
     {
+      "id": "ncar-gdex",
+      "kind": "archive",
+      "name": "NCAR GDEX",
+      "full_name": "NSF NCAR Geoscience Data Exchange (formerly the Research Data Archive)",
+      "data_archive_names": [
+        "NCAR GDEX",
+        "NSF NCAR GDEX",
+        "NSF NCAR GDEX (copy)"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ncar-gdex/resilience-2026-12-03.md",
+          "record": "content/archives/ncar-gdex/resilience-2026-12-03.json"
+        },
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ncar-gdex/threats-2026-12-03.md",
+          "record": "content/archives/ncar-gdex/threats-2026-12-03.json"
+        }
+      ]
+    },
+    {
       "id": "noaa-satellites",
       "kind": "instrument",
       "name": "NOAA Satellites",
