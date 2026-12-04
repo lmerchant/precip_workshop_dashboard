@@ -1,6 +1,59 @@
 # Handoff — Precipitation Workshop Dashboard
 
-_Last updated: 2026-12-01 (session 16)_
+_Last updated: 2026-12-04 (session 17)_
+
+## Two GitHub repos (set up 2026-12-04)
+
+The code is on two GitHub repos, as two separate git remotes. **Never add a
+second push URL to `origin`**: then every push would also go to nyce-data.
+
+| Remote | Repo | Branches there | Used for |
+|---|---|---|---|
+| `origin` | https://github.com/lmerchant/precip_workshop_dashboard (public) | `main`, `develop`, `dataset-choices` | The user's own repo; GitHub Pages site (normal and `/choices/`) |
+| `nyce` | https://github.com/nyce-data/precipitation_dataset_list_dashboard (private, nyce-data organization; the user is a collaborator) | **`main` only** (default branch) | The workshop copy; to be deployed on DigitalOcean |
+
+- Fetch from `origin`. `nyce` only receives `main` from this computer, so
+  the two stay the same as long as nobody commits on nyce-data directly.
+- **Only `main` goes to `nyce`.** `develop` and `dataset-choices` must never
+  be pushed there (they were by mistake on 2026-12-04 and were deleted).
+  The checkbox version must never be on the workshop site.
+- In the nyce-data repo, the Pages workflow is **disabled** (Actions tab),
+  because Pages doesn't work on a private repo there. GitHub Pages runs only on lmerchant.
+- **DigitalOcean (not set up yet; the user will do it later):** App
+  Platform static site from `nyce-data/precipitation_dataset_list_dashboard`,
+  branch `main`, source directory `/app`, no build command. DigitalOcean's
+  GitHub app needs access to that repo (an owner of the nyce-data
+  organization may need to approve it). `main` has no `app/choices/`; that
+  folder is made only by the lmerchant Pages workflow, so DigitalOcean
+  can't show the checkbox version.
+- As of 2026-12-04: `nyce/main` = `origin/main` = `c39ee9d`.
+
+### Git commands to give the user
+
+Run them from the project folder. Claude commits on `develop`; the user
+pushes (ask before pushing).
+
+- Publish to the user's own repo and GitHub Pages site:
+
+      git switch main && git merge --ff-only develop && git push origin main develop && git switch develop
+
+- Then, only when the workshop copy should change (and DigitalOcean, once
+  it deploys on push):
+
+      git push nyce main
+
+- See what isn't on the workshop repo yet:
+
+      git fetch nyce && git log --oneline nyce/main..main
+
+- Push the checkbox branch (lmerchant only):
+
+      git push origin dataset-choices
+
+- Check the remotes: `git remote -v` should show `origin` (lmerchant) and
+  `nyce` (nyce-data), each with one fetch and one push line.
+- Never: `git push nyce develop`, `git push nyce dataset-choices`,
+  `git push --all nyce`, or `git push nyce` with no branch named.
 
 ## Start here (next session)
 
@@ -144,8 +197,10 @@ was done by hand, use that commit instead.
   push to `main`. Live and working since 2026-11-17 at
   https://lmerchant.github.io/precip_workshop_dashboard/ (Pages source is set
   to GitHub Actions). The user links it from their own GitHub Pages home page.
-- GitHub repo: https://github.com/lmerchant/precip_workshop_dashboard
-  (remote `origin`)
+- GitHub repos: https://github.com/lmerchant/precip_workshop_dashboard
+  (remote `origin`) and the private workshop copy
+  https://github.com/nyce-data/precipitation_dataset_list_dashboard
+  (remote `nyce`, `main` only); see "Two GitHub repos"
 - `my_docs/` — the user's own reference files, kept local only: renamed from
   `docs/` and added to `.gitignore` on 2026-11-17 (earlier commits still hold
   the old `docs/` files in git history).
@@ -295,7 +350,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
 - Git: work and commit on `develop`. To publish, merge `develop` into `main`
   and push (`git switch main && git merge --ff-only develop && git push
   origin main develop && git switch develop`). The user has done the merge and
-  push themselves so far; ask before pushing.
+  push themselves so far; ask before pushing. To update the workshop repo
+  too: `git push nyce main` (only `main`; see "Two GitHub repos").
 - `trash` works only as a command on its own with absolute paths (see
   the global CLAUDE.md; worked in session 14).
 - In session 2, `git merge` and `git rm` from Claude's Bash were denied.
