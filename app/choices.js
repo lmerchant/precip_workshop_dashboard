@@ -25,6 +25,13 @@ const DEFAULT_CHOICES = [
   "gpcp-daily-v3-3",
   "imerg-late-run-v07",
   "noaa-ncei-persiann-cdr-v1r1",
+  // Added 2026-12-04: the six with R* scoring pages in that project.
+  "conus-nclimgrid-daily-v1",
+  "conus-prism-time-series",
+  "cpc-unified-gauge-based-daily-precipitation",
+  "north-america-daymet-v4-r1",
+  "narr-north-america",
+  "chirps-v3",
 ];
 const DEFAULTS_KEY = "precip-workshop-dataset-choices-defaults";
 
