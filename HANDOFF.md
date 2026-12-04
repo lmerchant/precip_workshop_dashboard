@@ -153,8 +153,12 @@ pushes (ask before pushing).
   Climate Hazards Center (CHC)" were no longer used and were removed (both
   blank). NARR's "NOAA NCEI (to October 2, 2014)" does not link to the NCEI
   archive page, so NARR isn't in that page's dataset list; "NCAR GDEX" (used
-  by another dataset) and "NSF NCAR GDEX" are now separate names. Ask the
-  user whether to make these match.
+  by another dataset) and "NSF NCAR GDEX" are now separate names. The user
+  said to do what `precipitation_rstar_scoring` does, which is the same:
+  its NCEI page's `data_archive_names` is only "NOAA NCEI". That project
+  also has an "NCAR GDEX" archive page whose `data_archive_names` are
+  "NSF NCAR GDEX" and "NSF NCAR GDEX (copy)"; this dashboard has no GDEX
+  page, so nothing was changed.
 - The checkbox site still has the old cards until `develop` is merged into
   `dataset-choices` (see "To update it" above).
 
