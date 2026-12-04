@@ -25,6 +25,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # TEMPORARY: also publish the dataset-choices branch (checkboxes and
+      # "Save choices" button) at /choices/. Remove these two steps and
+      # deploy main before deleting that branch, or the deploy will fail.
+      # After a push to dataset-choices, run this workflow on main by hand.
+      - uses: actions/checkout@v4
+        with:
+          ref: dataset-choices
+          path: choices-branch
+      - run: cp -R choices-branch/app app/choices
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

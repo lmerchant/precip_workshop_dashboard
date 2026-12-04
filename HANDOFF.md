@@ -1,6 +1,59 @@
 # Handoff — Precipitation Workshop Dashboard
 
-_Last updated: 2026-11-30 (end of session 15)_
+_Last updated: 2026-12-04 (session 18)_
+
+## Two GitHub repos (set up 2026-12-04)
+
+The code is on two GitHub repos, as two separate git remotes. **Never add a
+second push URL to `origin`**: then every push would also go to nyce-data.
+
+| Remote | Repo | Branches there | Used for |
+|---|---|---|---|
+| `origin` | https://github.com/lmerchant/precip_workshop_dashboard (public) | `main`, `develop`, `dataset-choices` | The user's own repo; GitHub Pages site (normal and `/choices/`) |
+| `nyce` | https://github.com/nyce-data/precipitation_dataset_list_dashboard (private, nyce-data organization; the user is a collaborator) | **`main` only** (default branch) | The workshop copy; to be deployed on DigitalOcean |
+
+- Fetch from `origin`. `nyce` only receives `main` from this computer, so
+  the two stay the same as long as nobody commits on nyce-data directly.
+- **Only `main` goes to `nyce`.** `develop` and `dataset-choices` must never
+  be pushed there (they were by mistake on 2026-12-04 and were deleted).
+  The checkbox version must never be on the workshop site.
+- In the nyce-data repo, the Pages workflow is **disabled** (Actions tab),
+  because Pages doesn't work on a private repo there. GitHub Pages runs only on lmerchant.
+- **DigitalOcean (not set up yet; the user will do it later):** App
+  Platform static site from `nyce-data/precipitation_dataset_list_dashboard`,
+  branch `main`, source directory `/app`, no build command. DigitalOcean's
+  GitHub app needs access to that repo (an owner of the nyce-data
+  organization may need to approve it). `main` has no `app/choices/`; that
+  folder is made only by the lmerchant Pages workflow, so DigitalOcean
+  can't show the checkbox version.
+- As of 2026-12-04: `nyce/main` = `origin/main` = `c39ee9d`.
+
+### Git commands to give the user
+
+Run them from the project folder. Claude commits on `develop`; the user
+pushes (ask before pushing).
+
+- Publish to the user's own repo and GitHub Pages site:
+
+      git switch main && git merge --ff-only develop && git push origin main develop && git switch develop
+
+- Then, only when the workshop copy should change (and DigitalOcean, once
+  it deploys on push):
+
+      git push nyce main
+
+- See what isn't on the workshop repo yet:
+
+      git fetch nyce && git log --oneline nyce/main..main
+
+- Push the checkbox branch (lmerchant only):
+
+      git push origin dataset-choices
+
+- Check the remotes: `git remote -v` should show `origin` (lmerchant) and
+  `nyce` (nyce-data), each with one fetch and one push line.
+- Never: `git push nyce develop`, `git push nyce dataset-choices`,
+  `git push --all nyce`, or `git push nyce` with no branch named.
 
 ## Start here (next session)
 
@@ -9,7 +62,7 @@ _Last updated: 2026-11-30 (end of session 15)_
 - **Waiting on the user:** the 21 inventory CSV datasets are added, but 7
   questions about them are open. Read
   `notes/inventory-datasets-plan.md`, especially "Current state & next step".
-  The dashboard now has 69 datasets (21 added). The approved
+  The dashboard has 70 datasets (21 from these CSVs, plus ASOS). The approved
   archives and links are on the new cards, except ANUSPLIN (the user must
   choose a product) and South America (has an archive, but no link found).
   Checks 1-5 in `notes/inventory-datasets-sources.md` need the user's
@@ -18,12 +71,142 @@ _Last updated: 2026-11-30 (end of session 15)_
   `notes/inventory-datasets-questions.md`**, under each question at
   `<reply>`. Read it first. A question with only `<reply>` is unanswered, so
   change nothing for it. Never overwrite the user's replies.
-- Session 15's work is committed on `develop` only; it isn't merged or pushed.
-  Check with `git log --oneline origin/main..develop`. The user merges and
-  pushes, and hasn't said whether to publish before the questions are
-  answered. They also haven't said whether they've looked at the new cards.
-- The user merged and pushed session 14: `main` and `origin/main` were at
-  `b8a8204`. The live site wasn't checked from here.
+- The user pushed session 15 (`7571549`, with the 21 datasets) to `main`
+  on 2026-11-30. They haven't said whether they've looked at the new cards.
+- The user pushed session 16 (blue colors, temporary checkbox version) on
+  2026-12-01, including ASOS and the 7 checked datasets: `dataset-choices`
+  at `062f1c6`, and `main` and `develop` at `c39ee9d`. They said it works.
+  For anything newer, check `git log --oneline origin/main..develop`.
+- **ASOS** (70th dataset, card 006) stays on this dashboard for good (the
+  user's choice). It's published on `main` (`18b5054`) and on
+  `dataset-choices` (`bf65f68`, the same change).
+  The card and `overview.json` came from `precipitation_rstar_scoring`;
+  "scored here" in the card notes became "treated here", and `about_url`
+  was dropped. The facts weren't rechecked. Its master file,
+  `my_docs/about_data/dataset_metadata/json/asos_dataset-metadata.json`
+  (not in git), was copied on 2026-12-01 from that project's
+  `rstar-pipeline/input/dataset-metadata/`, with the same wording change.
+  Its Markdown source and web research are only in that project. ASOS now
+  works like the other four: edit the master file and run
+  `import_dataset_overviews.py`, not `overview.json` directly. The script
+  ran with no changes to `app/` and no differences. The two projects'
+  copies are separate.
+- **TEMPORARY checkbox version:** a colleague checks datasets, downloads
+  `dataset_choices.csv` (`dataset_id`, `dataset_name`) and emails it to
+  the user. Remove it only when the user says so.
+  - The code is only on the `dataset-choices` branch (`586fcdb`:
+    `app/choices.js`, `app/choices.css`, marked lines in `index.html` and
+    `app.js`). **Never merge that branch into `develop` or `main`.**
+  - Thirteen datasets start checked (`DEFAULT_CHOICES` in `choices.js`).
+    Session 18 (`694ae86`, not pushed yet) added six with R* scoring pages
+    in `precipitation_rstar_scoring`: `conus-nclimgrid-daily-v1`,
+    `conus-prism-time-series`, `cpc-unified-gauge-based-daily-precipitation`,
+    `north-america-daymet-v4-r1`, `narr-north-america`, `chirps-v3`.
+    Their cards and overview pages now come from that project's metadata
+    (see "Six scoring datasets imported" below). The first seven:
+    `asos`, `uscrn-v2`, `ghcn-d`, CoCoRaHS, GPCP Daily, IMERG Late Run and
+    PERSIANN-CDR. They match the 7 in
+    `precipitation_rstar_scoring/app/data/datasets.json` (its ids differ;
+    its USCRN Daily is part of `uscrn-v2` here, so the CSV says
+    `uscrn-v2`). Each is checked once per browser, so earlier choices are
+    kept and unchecked datasets stay unchecked.
+  - `pages.yml` (commit `c80d701` on `develop`) publishes it at
+    https://lmerchant.github.io/precip_workshop_dashboard/choices/ next to
+    the normal site. Push `dataset-choices` before `main`.
+  - To update it: merge `develop` into `dataset-choices`, push, then run
+    the workflow on `main` from the Actions tab (a push to
+    `dataset-choices` alone doesn't deploy).
+  - To remove it: follow "Remove the checkbox version" below, in order.
+  - The CSV starts with a UTF-8 byte order mark for Excel; read it in
+    Python with `encoding="utf-8-sig"`. Claude checked the CSV contents but
+    not a real download.
+
+## Six scoring datasets imported (session 18)
+
+- nClimGrid-Daily, PRISM, CPC Unified, Daymet, NARR and CHIRPS v3 now
+  have overview pages, and ASOS was refreshed (the user updated it there
+  too: per-product DOIs in its notes). Master files copied from
+  `precipitation_rstar_scoring/rstar-pipeline/input/dataset-metadata/`
+  into `my_docs/about_data/dataset_metadata/json/` by
+  `.work/import_scoring_metadata.py` (not in git). It keeps this
+  dashboard's ids (e.g. `nclimgrid-daily` there is
+  `conus-nclimgrid-daily-v1` here), replaces each card with the file's
+  `dashboard` block (keeping `overview_url` and `coverage_group`), changes
+  ASOS's "scored here" to "treated here", adds a `source.followups` entry
+  saying where each file came from, and adds new archive names to
+  `archive_links.json`. To refresh after the user edits them there again:
+  `python3 .work/import_scoring_metadata.py && python3
+  .work/sort_datasets.py && python3 scripts/import_dataset_overviews.py`.
+- **The cards' names and text are now the scoring project's**, e.g.
+  "nClimGrid-Daily: NOAA Daily Gridded Temperature and Precipitation",
+  "NARR Daily: …", "CHIRPS v3 Daily: …". The checkbox CSV uses the names.
+- **CHIRPS v3 moved** from Satellite / Global land (card 057) to
+  Merged / blended / Quasi-global (card 030): its new
+  `precipitation_basis` starts "Blended" and its coverage says
+  "Quasi-global land". The other six keep their tags.
+- Empty values in these files are `null`, not "": the panel shows NA, the
+  overview page leaves them out. `.work/sort_datasets.py` now handles
+  `null`.
+- New archive names (blank links): "NASA ORNL DAAC", "NSF NCAR GDEX",
+  "NSF NCAR GDEX (copy)", "NOAA NCEI (to October 2, 2014)" and
+  "UC Santa Barbara Climate Hazards Center (CHC)". "ORNL DAAC" and "UCSB
+  Climate Hazards Center (CHC)" were no longer used and were removed (both
+  blank). NARR's "NOAA NCEI (to October 2, 2014)" does not link to the NCEI
+  archive page, so NARR isn't in that page's dataset list; "NCAR GDEX" (used
+  by another dataset) and "NSF NCAR GDEX" are now separate names. The user
+  said to do what `precipitation_rstar_scoring` does, which is the same:
+  its NCEI page's `data_archive_names` is only "NOAA NCEI". That project
+  also has an "NCAR GDEX" archive page whose `data_archive_names` are
+  "NSF NCAR GDEX" and "NSF NCAR GDEX (copy)"; this dashboard has no GDEX
+  page, so nothing was changed.
+- The checkbox site still has the old cards until `develop` is merged into
+  `dataset-choices` (see "To update it" above).
+
+## Remove the checkbox version (steps for the user)
+
+Do this after the colleague has emailed `dataset_choices.csv` and no more
+choices are needed. The normal dashboard never had the checkboxes, so this
+only takes down the `/choices/` page. The blue colors and everything else
+on the normal dashboard stay, including ASOS. Run the commands from the
+project folder, **in this order**, and stop if one fails. **Don't delete the `dataset-choices` branch before step 5:**
+the deploy needs it until the workflow change is undone.
+
+1. Save the CSV somewhere safe. Run `git status`; if it lists any changed
+   files, commit them first. (The `git push` in step 3 also publishes
+   anything else committed on `develop`.)
+2. Undo the workflow change on `develop`. This makes a new commit:
+
+       git switch develop && git revert --no-edit c80d701
+
+   If it reports a conflict, run `git revert --abort`. Then, in
+   `.github/workflows/pages.yml`, delete the `# TEMPORARY` comment lines,
+   the second `actions/checkout@v4` step (with its `ref: dataset-choices`
+   and `path: choices-branch` lines) and the `cp -R` step. Keep the first
+   checkout step. Commit the change on `develop`.
+3. Publish it:
+
+       git switch main && git merge --ff-only develop && git push origin main develop && git switch develop
+
+4. On GitHub, open the Actions tab and wait for the deploy to succeed. Then
+   check both pages (hard-refresh them; an old copy can show for a few
+   minutes):
+   - https://lmerchant.github.io/precip_workshop_dashboard/ still works.
+   - https://lmerchant.github.io/precip_workshop_dashboard/choices/ shows
+     "404 File not found".
+5. Delete the branch, on GitHub and then on this computer. This removes the
+   checkbox code (ASOS is safe: it's on `develop` too), so skip this step if it might be needed again (keeping
+   the branch is harmless once step 4 is done). The second command needs
+   `-D` because the branch was never merged:
+
+       git push origin --delete dataset-choices
+       git branch -D dataset-choices
+
+6. Ask Claude to remove the checkbox notes and this section from
+   `HANDOFF.md`.
+
+To bring the checkbox version back later (if the branch was kept), run
+`git revert` on the commit made in step 2, then repeat step 3. If step 2
+was done by hand, use that commit instead.
 
 ## What exists
 
@@ -49,7 +232,7 @@ _Last updated: 2026-11-30 (end of session 15)_
   - `content/archives/<id>/` and `content/instruments/<id>/` — per page:
     `<page>.md` (text), `<page>.json` (research question + "searched on"
     list), `<page>.query.md` (R* query statement)
-  - `data/datasets.json` — the dataset data (69 datasets since session 15:
+  - `data/datasets.json` — the dataset data (70 datasets since session 16: ASOS,
     21 from the inventory CSVs, the 47 in the user's backup,
     `my_docs/data_backup_all_datasets/datasets.json`, plus IMERG Late Run
     V07; smaller subsets are in `my_docs/about_data/datasets_json/`), including each
@@ -61,8 +244,10 @@ _Last updated: 2026-11-30 (end of session 15)_
   push to `main`. Live and working since 2026-11-17 at
   https://lmerchant.github.io/precip_workshop_dashboard/ (Pages source is set
   to GitHub Actions). The user links it from their own GitHub Pages home page.
-- GitHub repo: https://github.com/lmerchant/precip_workshop_dashboard
-  (remote `origin`)
+- GitHub repos: https://github.com/lmerchant/precip_workshop_dashboard
+  (remote `origin`) and the private workshop copy
+  https://github.com/nyce-data/precipitation_dataset_list_dashboard
+  (remote `nyce`, `main` only); see "Two GitHub repos"
 - `my_docs/` — the user's own reference files, kept local only: renamed from
   `docs/` and added to `.gitignore` on 2026-11-17 (earlier commits still hold
   the old `docs/` files in git history).
@@ -114,10 +299,10 @@ site is on GitHub Pages via the Actions workflow, which publishes `app/` as-is. 
 needed (it can build one page per dataset from the CSV). Next.js static export
 was considered and set aside. Revisit when the dataset detail page is built.
 
-## Current state (after session 15)
+## Current state (after session 16)
 
-- 69 datasets: the 48 described below, unchanged, plus 21 regional ones from
-  the inventory CSVs. The 21 have a `coverage_group` field, which gives the
+- 70 datasets: the 48 described below, unchanged, ASOS (see "Start here"),
+  and 21 regional ones from the inventory CSVs. The 21 have a `coverage_group` field, which gives the
   new Africa, Arctic, Asia, Australasia, Europe and South America coverage
   filters. Two, both Canadian, use North America.
 - 19 of the 21 have links (30 in all). ANUSPLIN has no archive or link yet;
@@ -150,8 +335,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
   endpoints" table (name + link). No email field (removed in session 13).
   Blank fields and fields holding "NA" both show "NA", never as links
   (`hasValue()` in `shared.js`).
-- Dataset overview pages (`overview.html?id=<id>`, session 13) for the 4
-  reviewed datasets; see `notes/dataset-overview-pages-howto.md`.
+- Dataset overview pages (`overview.html?id=<id>`, session 13) for 11
+  datasets: ASOS, the 4 reviewed ones and the 6 from session 18; see `notes/dataset-overview-pages-howto.md`.
 - Filters are derived from the data text (no category field exists):
   data source (Merged / Reanalysis / Satellite / Gauge-based / NA; NA =
   no `precipitation_basis`) and coverage
@@ -176,7 +361,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
   table, the Archive column links each name to the archive's website
   (`archive_links.json`; only NOAA NCEI filled in, blanks show as `#`
   links) and the About column has "About archive" when the archive has a
-  page (NOAA NCEI, 11 datasets), else NA. That link carries the search,
+  page (NOAA NCEI, 12 datasets), else NA. That link carries the search,
   filters and only that card as `open`. The NCEI page (`archive.html?id=noaa-ncei`) shows, under the
   report title: the R* query box, "**Question:**" and a "Searched on" list,
   then the threat-assessment report; at the bottom a "Datasets in this
@@ -196,8 +381,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
   "Searched on", then the report. No dataset list (no dataset field names
   an instrument). The NASA report's "earlier NOAA run" link opens the
   NOAA Satellites page.
-- Git: everything through `b8a8204` is on `main` and pushed
-  (2026-11-30). Check `git log --oneline origin/main..develop` to see
+- Git: everything through `c39ee9d` is on `main` and pushed
+  (2026-12-01). Check `git log --oneline origin/main..develop` to see
   what isn't published.
 
 ## Open questions for the user
@@ -212,7 +397,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
 - Git: work and commit on `develop`. To publish, merge `develop` into `main`
   and push (`git switch main && git merge --ff-only develop && git push
   origin main develop && git switch develop`). The user has done the merge and
-  push themselves so far; ask before pushing.
+  push themselves so far; ask before pushing. To update the workshop repo
+  too: `git push nyce main` (only `main`; see "Two GitHub repos").
 - `trash` works only as a command on its own with absolute paths (see
   the global CLAUDE.md; worked in session 14).
 - In session 2, `git merge` and `git rm` from Claude's Bash were denied.
@@ -235,6 +421,35 @@ was considered and set aside. Revisit when the dataset detail page is built.
   only, npm runs in the user's Terminal (see global CLAUDE.md).
 
 ## Session log
+
+- Session 18 (2026-12-04), part 2: imported the scoring project's
+  metadata for those six datasets and the updated ASOS file (see "Six
+  scoring datasets imported"). Checked in the browser: all 7 overview
+  pages load with every section and no "null"/errors; 70 cards; CHIRPS's
+  new tags and the filter counts; NARR's archive and endpoint tables; no
+  console errors.
+- Session 18 (2026-12-04): six more datasets start checked on the
+  checkbox version (13 in all; see "Start here"), committed on
+  `dataset-choices` as `694ae86`. Checked in the browser: a fresh visitor
+  gets 13 checked; a visitor who already had the old 7 (with one
+  unchecked) gets the six added and the unchecked one stays unchecked; no
+  console errors. To publish: `git push origin dataset-choices`, then run
+  the Pages workflow on `main` from the Actions tab.
+
+- Session 16 (2026-12-01): new blue colors from the user, with text colors
+  adjusted for WCAG AA (`ecee9e2`; details in the design notes). Added the
+  temporary checkbox version (see "Start here"). The user chose a separate
+  branch and link so other visitors don't see the checkboxes. Checked in
+  the browser: clicks, keyboard, choices kept across pages, CSV contents
+  with filtered-out datasets, Clear choices, 320px width. Also checked a
+  local copy of the combined site: no checkboxes at `/`, 69 at
+  `/choices/`, and archive and back links stay in `/choices/`.
+  Then the 7 datasets from the scoring project were set to start checked.
+  ASOS, the only one without a card, was added to the checkbox version and
+  then, at the user's request, to the normal dashboard. Checked in the
+  browser on both: card, overview page and no console errors. Also checked:
+  filter counts and the back link (normal dashboard), and the 7-row CSV and
+  NCEI dataset list (checkbox version).
 
 - Session 15 (2026-11-30): compared the 3 inventory CSVs (62
   rows) with the dashboard: 40 already there, 21 added, and 1 skipped (the
@@ -494,6 +709,10 @@ was considered and set aside. Revisit when the dataset detail page is built.
    their `precipitation_basis` is filled in; then re-sort.
 2. **The user checks the overview pages and metadata.** Open items in
    each master file's `review_notes`:
+   - ASOS: the card's curator line names Kenneth Boutin from 2024
+     documents, and the research has low confidence that this is still
+     current (an undated LinkedIn snippet names someone else). Check it.
+     The other ASOS notes explain which sources and links were used.
    - IMERG Late Run: no units given.
    - PERSIANN-CDR: bias adjustment said to use GPCP v2.2 (may be out of
      date; check the User Guide); two NCEI download links
@@ -505,8 +724,9 @@ was considered and set aside. Revisit when the dataset detail page is built.
    including the 8 archive names added in session 15) in
    `app/data/archive_links.json`.
 4. Possible: decide whether the panel should show more of the new metadata.
-5. The 44 datasets added in session 14 and the 21 added in session 15 have
-   no overview page; each needs a master
+5. Most of the 44 datasets added in session 14 and all 21 added in session 15
+   have no overview page (session 18 added six of them; see "Six scoring
+   datasets imported"); each needs a master
    metadata JSON file to get an overview page (see the howto). To add a
    dataset: append its object to `datasets.json` with a unique `id`
    (lowercase letters, digits, hyphens), run `python3
@@ -522,8 +742,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
    is blank in the backup, so the old question about it is closed.)
 8. If instruments should list datasets, add an `instruments` field to
    `datasets.json` and show the list on the instrument pages.
-9. Ask whether the user wants a light-blue margin around the navy panel
-   so the #D5E3EF page color shows on laptop-width windows.
+9. Ask whether the user wants a light-blue margin around the blue panel
+   so the #F2F9FD page color shows on laptop-width windows.
 10. Get answers to the open questions above and adjust filters / card
     content.
 11. Set up Playwright (Firefox/WebKit) to check pages and accessibility.

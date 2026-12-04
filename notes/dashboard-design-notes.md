@@ -99,8 +99,8 @@ First matching rule wins.
   present/onward/ongoing/continuing/most recent, else the latest year. With no
   year, the text up to the first ";" or "(".
 
-Result on the 69 datasets (2026-11-30): Gauge 25, Satellite 15, Reanalysis 22,
-Merged 3, NA 4; CONUS 6, North America 4, Global land 13, Quasi-global 9,
+Result on the 70 datasets (2026-12-01): Gauge 26, Satellite 15, Reanalysis 22,
+Merged 3, NA 4; CONUS 7, North America 4, Global land 13, Quasi-global 9,
 Africa 2, Arctic 3, Asia 5, Australasia 2, Europe 6, South America 1, Global 18.
 
 ## Filters (multi-select, 2026-11-17)
@@ -204,7 +204,7 @@ there. First one: NOAA NCEI, from the user's research answer
   `app/data/archive_links.json` (`{ "archive_links": { "<name>": "<url>" } }`,
   one key per name used in `data_archive`; blank = `href="#"` placeholder
   that doesn't jump). "About" is an "About archive" link to the archive's
-  page, or "NA" if it has none. 11 datasets link to NCEI. Add new archive
+  page, or "NA" if it has none. 12 datasets link to NCEI. Add new archive
   names to `archive_links.json` when adding datasets.
 - **Back to the dashboard**: "About archive" links in a dataset panel carry
   the dashboard's `q`, `category`, `coverage` and `open=<that dataset only>`
