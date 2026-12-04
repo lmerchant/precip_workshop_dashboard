@@ -158,7 +158,36 @@ pushes (ask before pushing).
   its NCEI page's `data_archive_names` is only "NOAA NCEI". That project
   also has an "NCAR GDEX" archive page whose `data_archive_names` are
   "NSF NCAR GDEX" and "NSF NCAR GDEX (copy)"; this dashboard has no GDEX
-  page, so nothing was changed.
+  page, so nothing was changed then. Later in session 18 the user asked for
+  the GDEX page (see "NCAR GDEX archive page" below).
+- The checkbox site: the user's `git merge develop` on `dataset-choices`
+  hit add/add conflicts in `app/data/datasets.json` and
+  `app/content/datasets/asos/overview.json` (ASOS had been added on both
+  branches separately). Claude resolved them with `develop`'s copies
+  (`git checkout --theirs`; `dataset-choices` had changed those files only
+  to add the older ASOS) and committed the merge, `20586f1`. After it,
+  `dataset-choices` differed from `develop` only by the checkbox code.
+  Not pushed yet. Future merges of `develop` should go through cleanly.
+
+## NCAR GDEX archive page (session 18)
+
+- `archive.html?id=ncar-gdex`, copied from `precipitation_rstar_scoring`
+  (`app/content/archives/ncar-gdex/` and its `archives.json` entry,
+  placed after NOAA NCEI): two tabs, "Repository resilience" and "Threat
+  assessment" (both as of 2026-12-03), each with its question and
+  "Searched on" list; no R* query box (that project has no query file for
+  them). Changes: the `run` keys were dropped (not used here), and so was
+  the threats page's clause "each figure's passage is in
+  `research-record.json`" (this dashboard leaves out research-file
+  references). The "GDEX resilience run" link inside the threats page
+  works as a tab link here.
+- `data_archive_names`: "NSF NCAR GDEX" and "NSF NCAR GDEX (copy)" as in
+  that project, **plus "NCAR GDEX"**, which ASRv2, JRA-3Q and JRA-55 use
+  here (that project doesn't have those datasets). So the page lists 5
+  datasets: PRISM, ASRv2, JRA-3Q, JRA-55 and NARR. Remove "NCAR GDEX" from
+  the list if the user wants only what that project lists.
+- That project also has archive pages for NOAA PSL, ORNL DAAC, PRISM, UCSB
+  CHC and NOAA CPC, which aren't here.
 - The checkbox site still has the old cards until `develop` is merged into
   `dataset-choices` (see "To update it" above).
 
@@ -371,7 +400,7 @@ was considered and set aside. Revisit when the dataset detail page is built.
 - `app/` is self-contained; the only outside resource is Google Fonts (IBM
   Plex), which the user chose to keep.
 - "R* metadata" row (session 6) under the coverage filters: one link per
-  `archives.json` entry — NOAA NCEI (archive), NOAA Satellites, NASA
+  `archives.json` entry — NOAA NCEI and NCAR GDEX (archives), NOAA Satellites, NASA
   Satellites, NOAA Rain Gauges (instruments, "— about this instrument").
   Links carry the full dashboard state (every open card).
 - Instrument pages: same layout as the NCEI page, header label
@@ -422,6 +451,12 @@ was considered and set aside. Revisit when the dataset detail page is built.
 
 ## Session log
 
+- Session 18 (2026-12-04), part 3: resolved the `dataset-choices` merge
+  conflict (`20586f1`) and brought over the NCAR GDEX archive page (see
+  "NCAR GDEX archive page"). Checked in the browser: both tabs, the link
+  from the threats tab to the resilience tab, the 5-dataset list, back link
+  with search and open card, NARR's "About archive" link, the R* metadata
+  row, no console errors.
 - Session 18 (2026-12-04), part 2: imported the scoring project's
   metadata for those six datasets and the updated ASOS file (see "Six
   scoring datasets imported"). Checked in the browser: all 7 overview
