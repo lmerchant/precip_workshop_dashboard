@@ -47,6 +47,111 @@
       ]
     },
     {
+      "id": "noaa-psl",
+      "kind": "archive",
+      "name": "NOAA PSL",
+      "full_name": "NOAA Physical Sciences Laboratory",
+      "data_archive_names": [
+        "NOAA PSL",
+        "NOAA PSL THREDDS"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/noaa-psl/resilience-2026-12-03.md",
+          "record": "content/archives/noaa-psl/resilience-2026-12-03.json"
+        },
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "as_of": "2026-12-03",
+          "file": "content/archives/noaa-psl/threats-2026-12-03.md",
+          "record": "content/archives/noaa-psl/threats-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "ornl-daac",
+      "kind": "archive",
+      "name": "ORNL DAAC",
+      "full_name": "Oak Ridge National Laboratory Distributed Active Archive Center",
+      "data_archive_names": [
+        "NASA ORNL DAAC"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ornl-daac/resilience-2026-12-03.md",
+          "record": "content/archives/ornl-daac/resilience-2026-12-03.json"
+        },
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ornl-daac/threats-2026-12-03.md",
+          "record": "content/archives/ornl-daac/threats-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "prism",
+      "kind": "archive",
+      "name": "PRISM Climate Group",
+      "full_name": "PRISM Climate Group, Oregon State University",
+      "data_archive_names": [
+        "PRISM Climate Group, Oregon State University"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/prism/resilience-2026-12-03.md",
+          "record": "content/archives/prism/resilience-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "ucsb-chc",
+      "kind": "archive",
+      "name": "UCSB CHC",
+      "full_name": "Climate Hazards Center, UC Santa Barbara",
+      "data_archive_names": [
+        "UC Santa Barbara Climate Hazards Center (CHC)"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ucsb-chc/resilience-2026-12-03.md",
+          "record": "content/archives/ucsb-chc/resilience-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "noaa-cpc",
+      "kind": "archive",
+      "name": "NOAA CPC",
+      "full_name": "NOAA Climate Prediction Center data server (ftp.cpc.ncep.noaa.gov)",
+      "data_archive_names": [
+        "NOAA CPC"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/noaa-cpc/resilience-2026-12-03.md",
+          "record": "content/archives/noaa-cpc/resilience-2026-12-03.json"
+        }
+      ]
+    },
+    {
       "id": "noaa-satellites",
       "kind": "instrument",
       "name": "NOAA Satellites",
