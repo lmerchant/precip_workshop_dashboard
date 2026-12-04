@@ -6,9 +6,21 @@
     "abbreviations": [
       "ASOS"
     ],
-    "version": "",
-    "doi": "",
-    "doi_note": "No DOI covers the ASOS network as a whole. NCEI catalogues its products separately: 1-minute page 1 (DSI 6405, record gov.noaa.ncdc:C00386), 1-minute page 2 with precipitation (DSI 6406, C00387), 5-minute (DSI 6401, C00418) and hourly reports in GHCNh (DSI 2074, C01688). These are NCEI identifiers, not DOIs. A DOI exists only for subsets, such as NCAR/EOL's ASOS 5-minute data for December 2013 to January 2014 (10.26023/RTF3-A0N3-E20P).",
+    "version": null,
+    "doi": null,
+    "doi_note": "No DOI covers the ASOS network as a whole. NCEI catalogues its products separately: 1-minute page 1 (DSI 6405, record gov.noaa.ncdc:C00386), 1-minute page 2 with precipitation (DSI 6406, C00387), 5-minute (DSI 6401, C00418) and hourly reports in GHCNh (DSI 2074, C01688). These are NCEI identifiers, not DOIs. DOIs exist only for subsets and copies, listed under Other DOIs (DOIs for 5-minute data are left out, since the 5-minute data hold no precipitation amounts); cite NCEI's product and its access page for the network's record.",
+    "other_dois": [
+      {
+        "doi": "10.26023/N3M4-1A0T-ZE0N",
+        "issuer": "NCAR/EOL",
+        "note": "1-minute pages 1 and 2, with precipitation amounts; June 1 to July 31, 2015, about 860 stations"
+      },
+      {
+        "doi": "10.5067/IMPACTS/ASOS/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "176 stations in the northeastern U.S. for NASA's IMPACTS winter-storm campaign; December 29, 2019 to March 1, 2023, daily NetCDF-4 files"
+      }
+    ],
     "project": "Automated Surface Observing System (ASOS), a joint NWS, FAA and DoD program",
     "data_provider": "NOAA National Centers for Environmental Information (NCEI)",
     "dataset_type": "Station observations (point data, not gridded)",
@@ -235,7 +247,7 @@
   },
   "data_format": {
     "format": "Text (.dat) files by station and month (1-minute, 5-minute); GHCNh files by station and year (hourly)",
-    "units": ""
+    "units": null
   },
   "status": {
     "state": "Ongoing",
@@ -246,7 +258,7 @@
       "Equipment is being replaced under the ASOS Service Life Extension Program (ASOS 2.0)"
     ]
   },
-  "versions": [],
+  "versions": null,
   "related_products": [
     {
       "name": "AWOS (Automated Weather Observing System)",

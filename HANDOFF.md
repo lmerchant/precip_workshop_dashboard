@@ -102,8 +102,8 @@ pushes (ask before pushing).
     in `precipitation_rstar_scoring`: `conus-nclimgrid-daily-v1`,
     `conus-prism-time-series`, `cpc-unified-gauge-based-daily-precipitation`,
     `north-america-daymet-v4-r1`, `narr-north-america`, `chirps-v3`.
-    Their cards and metadata here were **not** updated from that project's
-    newer research (none has an overview page here). The first seven:
+    Their cards and overview pages now come from that project's metadata
+    (see "Six scoring datasets imported" below). The first seven:
     `asos`, `uscrn-v2`, `ghcn-d`, CoCoRaHS, GPCP Daily, IMERG Late Run and
     PERSIANN-CDR. They match the 7 in
     `precipitation_rstar_scoring/app/data/datasets.json` (its ids differ;
@@ -120,6 +120,43 @@ pushes (ask before pushing).
   - The CSV starts with a UTF-8 byte order mark for Excel; read it in
     Python with `encoding="utf-8-sig"`. Claude checked the CSV contents but
     not a real download.
+
+## Six scoring datasets imported (session 18)
+
+- nClimGrid-Daily, PRISM, CPC Unified, Daymet, NARR and CHIRPS v3 now
+  have overview pages, and ASOS was refreshed (the user updated it there
+  too: per-product DOIs in its notes). Master files copied from
+  `precipitation_rstar_scoring/rstar-pipeline/input/dataset-metadata/`
+  into `my_docs/about_data/dataset_metadata/json/` by
+  `.work/import_scoring_metadata.py` (not in git). It keeps this
+  dashboard's ids (e.g. `nclimgrid-daily` there is
+  `conus-nclimgrid-daily-v1` here), replaces each card with the file's
+  `dashboard` block (keeping `overview_url` and `coverage_group`), changes
+  ASOS's "scored here" to "treated here", adds a `source.followups` entry
+  saying where each file came from, and adds new archive names to
+  `archive_links.json`. To refresh after the user edits them there again:
+  `python3 .work/import_scoring_metadata.py && python3
+  .work/sort_datasets.py && python3 scripts/import_dataset_overviews.py`.
+- **The cards' names and text are now the scoring project's**, e.g.
+  "nClimGrid-Daily: NOAA Daily Gridded Temperature and Precipitation",
+  "NARR Daily: …", "CHIRPS v3 Daily: …". The checkbox CSV uses the names.
+- **CHIRPS v3 moved** from Satellite / Global land (card 057) to
+  Merged / blended / Quasi-global (card 030): its new
+  `precipitation_basis` starts "Blended" and its coverage says
+  "Quasi-global land". The other six keep their tags.
+- Empty values in these files are `null`, not "": the panel shows NA, the
+  overview page leaves them out. `.work/sort_datasets.py` now handles
+  `null`.
+- New archive names (blank links): "NASA ORNL DAAC", "NSF NCAR GDEX",
+  "NSF NCAR GDEX (copy)", "NOAA NCEI (to October 2, 2014)" and
+  "UC Santa Barbara Climate Hazards Center (CHC)". "ORNL DAAC" and "UCSB
+  Climate Hazards Center (CHC)" were no longer used and were removed (both
+  blank). NARR's "NOAA NCEI (to October 2, 2014)" does not link to the NCEI
+  archive page, so NARR isn't in that page's dataset list; "NCAR GDEX" (used
+  by another dataset) and "NSF NCAR GDEX" are now separate names. Ask the
+  user whether to make these match.
+- The checkbox site still has the old cards until `develop` is merged into
+  `dataset-choices` (see "To update it" above).
 
 ## Remove the checkbox version (steps for the user)
 
@@ -294,8 +331,8 @@ was considered and set aside. Revisit when the dataset detail page is built.
   endpoints" table (name + link). No email field (removed in session 13).
   Blank fields and fields holding "NA" both show "NA", never as links
   (`hasValue()` in `shared.js`).
-- Dataset overview pages (`overview.html?id=<id>`, session 13) for ASOS and the 4
-  reviewed datasets; see `notes/dataset-overview-pages-howto.md`.
+- Dataset overview pages (`overview.html?id=<id>`, session 13) for 11
+  datasets: ASOS, the 4 reviewed ones and the 6 from session 18; see `notes/dataset-overview-pages-howto.md`.
 - Filters are derived from the data text (no category field exists):
   data source (Merged / Reanalysis / Satellite / Gauge-based / NA; NA =
   no `precipitation_basis`) and coverage
@@ -381,6 +418,12 @@ was considered and set aside. Revisit when the dataset detail page is built.
 
 ## Session log
 
+- Session 18 (2026-12-04), part 2: imported the scoring project's
+  metadata for those six datasets and the updated ASOS file (see "Six
+  scoring datasets imported"). Checked in the browser: all 7 overview
+  pages load with every section and no "null"/errors; 70 cards; CHIRPS's
+  new tags and the filter counts; NARR's archive and endpoint tables; no
+  console errors.
 - Session 18 (2026-12-04): six more datasets start checked on the
   checkbox version (13 in all; see "Start here"), committed on
   `dataset-choices` as `694ae86`. Checked in the browser: a fresh visitor
@@ -677,8 +720,9 @@ was considered and set aside. Revisit when the dataset detail page is built.
    including the 8 archive names added in session 15) in
    `app/data/archive_links.json`.
 4. Possible: decide whether the panel should show more of the new metadata.
-5. The 44 datasets added in session 14 and the 21 added in session 15 have
-   no overview page; each needs a master
+5. Most of the 44 datasets added in session 14 and all 21 added in session 15
+   have no overview page (session 18 added six of them; see "Six scoring
+   datasets imported"); each needs a master
    metadata JSON file to get an overview page (see the howto). To add a
    dataset: append its object to `datasets.json` with a unique `id`
    (lowercase letters, digits, hyphens), run `python3
